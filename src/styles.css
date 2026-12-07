@@ -1980,11 +1980,19 @@ select:focus-visible {
   .immersive-controls {
     top: 205px;
   }
+  .shop-header,
+  .storefront-home .shop-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    padding: 4px 10px;
+  }
+  .storefront-home .shop-header {
+    padding-top: 12px;
+  }
   .header-inner,
   .storefront-home .header-inner {
-    flex-wrap: wrap;
-    gap: 0;
-    padding: 4px 10px;
+    display: contents;
   }
   .brand,
   .storefront-home .brand {
@@ -2008,28 +2016,14 @@ select:focus-visible {
   .mobile-menu {
     order: 3;
   }
-  .header-visit {
+  .category-nav {
     order: 4;
     flex: 0 0 100%;
-    justify-content: flex-start;
-    gap: 8px;
-    padding: 2px 0 4px 8px;
-    border-top: 1px solid var(--border);
-  }
-  .location-summary,
-  .header-visit :is(button, a) {
-    min-height: 32px;
-    font-size: 10px;
-  }
-  .location-options {
-    top: calc(100% + 3px);
-  }
-  .category-nav {
     display: flex;
     flex-wrap: nowrap;
     justify-content: flex-start;
     gap: 20px;
-    padding: 0 14px 7px;
+    padding: 0 0 7px;
     overflow-x: auto;
     scrollbar-width: none;
   }
@@ -2043,5 +2037,25 @@ select:focus-visible {
   }
   .category-nav-divider {
     display: none;
+  }
+  .header-visit {
+    order: 5;
+    flex: 0 0 100%;
+    justify-content: flex-start;
+    gap: 8px;
+    padding: 2px 0 4px;
+    border-top: 1px solid var(--border);
+  }
+  .location-summary,
+  .header-visit :is(button, a) {
+    min-height: 32px;
+    font-size: 10px;
+  }
+  .location-options {
+    top: calc(100% + 3px);
+  }
+  .mobile-nav {
+    order: 6;
+    flex: 0 0 100%;
   }
 }
