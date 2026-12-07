@@ -4,6 +4,7 @@ import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { canPurchase, money, type Product } from "@/lib/catalog";
 import { useShop } from "./store";
+import { CollectionLookbook } from "./collections";
 export function ProductCard({ product: p, showcase = false }: { product: Product; showcase?: boolean }) {
   const { favorites, toggleFavorite, add } = useShop();
   const saved = favorites.includes(p.id);
@@ -135,6 +136,7 @@ export function CatalogPage({
           </select>
         </div>
       </div>
+      {!wallets && !search && !favorites && <CollectionLookbook category={category} embedded />}
       <ProductGrid items={items} />
     </section>
   );

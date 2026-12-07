@@ -19,6 +19,7 @@ import shop from "@/assets/loja.jpg.asset.json";
 import { InstagramGallery } from "./instagram-gallery";
 import { ProductGrid } from "./catalog";
 import { useProducts } from "./store";
+import { CollectionCategories, CollectionLookbook } from "./collections";
 export function Home() {
   const ref = useRef<HTMLVideoElement>(null);
   const [category, setCategory] = useState("Todas");
@@ -91,6 +92,7 @@ export function Home() {
           </Button>
         </div>
       </section>
+      <CollectionCategories />
       <section className="collection-section home-shop" aria-labelledby="home-shop-title">
         <div className="section-heading">
           <div>
@@ -109,6 +111,7 @@ export function Home() {
         </div>
         <ProductGrid items={featuredProducts} showcase />
       </section>
+      <CollectionLookbook />
       <InstagramGallery />
       <div className="values-strip">
         <span>
