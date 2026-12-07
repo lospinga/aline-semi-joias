@@ -10,4 +10,4 @@
 - [x] Substituir abertura dividida por vídeo em tela cheia e destacar Instagram.
 - [ ] Liberar edição administrativa persistente — aguarda configuração do Lovable Cloud e acesso administrativo.
 - [x] Corrigir vídeo para preencher toda a primeira tela, sem margens.
-- [ ] Exibir carrossel com as fotos do feed oficial — aguarda escolha entre acesso autorizado à conta e envio das fotos; a página pública não forneceu as imagens.
+- [ ] Exibir carrossel com as fotos do feed oficial — usuária escolheu enviar fotos manualmente; aguarda os anexos, sem conectar a conta nem usar imagens substitutas.
