@@ -10,7 +10,6 @@ import {
   Gift,
   Heart,
   Sparkles,
-  Instagram,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import video from "@/assets/loja.mp4.asset.json";
@@ -18,6 +17,7 @@ import cover from "@/assets/capa.jpg.asset.json";
 import christmas from "@/assets/natal.jpg.asset.json";
 import wallet from "@/assets/carteiras.jpg.asset.json";
 import shop from "@/assets/loja.jpg.asset.json";
+import { InstagramGallery } from "./instagram-gallery";
 import { ProductGrid } from "./catalog";
 import { products } from "@/lib/catalog";
 export function Home() {
@@ -95,28 +95,7 @@ export function Home() {
           </Button>
         </div>
       </section>
-      <section className="instagram-band">
-        <Instagram size={22} />
-        <div>
-          <span className="eyebrow">MAIS DETALHES, TODOS OS DIAS</span>
-          <a
-            href="https://www.instagram.com/semijoiasalinereimer/"
-            target="_blank"
-            rel="noreferrer"
-          >
-            @semijoiasalinereimer <ArrowUpRight size={17} />
-          </a>
-        </div>
-        <Button variant="outline" asChild>
-          <a
-            href="https://www.instagram.com/semijoiasalinereimer/"
-            target="_blank"
-            rel="noreferrer"
-          >
-            Seguir no Instagram
-          </a>
-        </Button>
-      </section>
+      <InstagramGallery />
       <div className="values-strip">
         <span>
           <Sparkles /> Um brilho que é só seu

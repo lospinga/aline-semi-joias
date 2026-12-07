@@ -34,3 +34,5 @@ use the editor.
 - Treat catalog previews as non-purchasable until official code, positive price and stock are confirmed; all bag and WhatsApp operations share the validation in `src/lib/catalog.ts` to prevent inconsistent ordering paths.
 - Administration is an explicitly read-only demonstration until Cloud and authorized administrator access are configured; never fake server persistence.
 - Reference uploaded media through asset pointers; only the main page loads the optimized video, while collection imagery uses real extracted frames to avoid duplicate heavy video loads.
+
+- Keep the manually supplied Instagram gallery separate from catalog data and use Embla for swipe, loop and navigation; auto-advance only while visible, unfocused and motion is permitted, without implying a live Instagram connection.
