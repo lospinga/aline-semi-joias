@@ -88,10 +88,12 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { name: "description", content: "Semijoias e acessórios. Sua essência em cada detalhe." },
       { name: "author", content: "Aline Reimer Semijoias" },
       { property: "og:title", content: "Aline Reimer Semijoias" },
-      { property: "og:description", content: "Semijoias e acessórios. Sua essência em cada detalhe." },
+      {
+        property: "og:description",
+        content: "Semijoias e acessórios. Sua essência em cada detalhe.",
+      },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
-      
     ],
     links: [
       {
@@ -99,7 +101,10 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         href: appCss,
       },
       { rel: "icon", href: "/favicon.png", type: "image/png" },
-      { rel: "stylesheet", href: "https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Inter:wght@400;500;600&display=swap" },
+      {
+        rel: "stylesheet",
+        href: "https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Inter:wght@400;500;600&display=swap",
+      },
     ],
   }),
   shellComponent: RootShell,
@@ -128,7 +133,11 @@ function RootComponent() {
   return (
     <QueryClientProvider client={queryClient}>
       {/* Required: nested routes render here. Removing <ShopProvider><ShopShell><Outlet /></ShopShell></ShopProvider> breaks all child routes. */}
-      <ShopProvider><ShopShell><Outlet /></ShopShell></ShopProvider>
+      <ShopProvider>
+        <ShopShell>
+          <Outlet />
+        </ShopShell>
+      </ShopProvider>
     </QueryClientProvider>
   );
 }
