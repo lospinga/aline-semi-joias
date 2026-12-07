@@ -2,8 +2,8 @@ import { Link } from "@tanstack/react-router";
 import { Heart, ArrowUpRight, Search } from "lucide-react";
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
-import { products, canPurchase, money, type Product } from "@/lib/catalog";
-import { useShop } from "./store";
+import { canPurchase, money, type Product } from "@/lib/catalog";
+import { useShop, useProducts } from "./store";
 export function ProductCard({ product: p, showcase = false }: { product: Product; showcase?: boolean }) {
   const { favorites, toggleFavorite, add } = useShop();
   const saved = favorites.includes(p.id);
@@ -54,7 +54,9 @@ export function ProductCard({ product: p, showcase = false }: { product: Product
     </article>
   );
 }
-export function ProductGrid({ items = products, showcase = false }: { items?: Product[]; showcase?: boolean }) {
+export function ProductGrid({ items: given, showcase = false }: { items?: Product[]; showcase?: boolean }) {
+  const all = useProducts();
+  const items = given ?? all;
   return items.length ? (
     <div className="product-grid">
       {items.map((p) => (
@@ -79,6 +81,7 @@ export function CatalogPage({
   favorites?: boolean;
 }) {
   const shop = useShop();
+  const products = shop.products;
   const [category, setCategory] = useState("Todas");
   const [query, setQuery] = useState("");
   const [sort, setSort] = useState("collection");

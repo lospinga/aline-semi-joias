@@ -19,11 +19,12 @@ import {
   Sparkles,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { products, canPurchase, contactUrl, money, bagTotal, orderMessage } from "@/lib/catalog";
+import { canPurchase, contactUrl, money, bagTotal, orderMessage } from "@/lib/catalog";
 import shopImage from "@/assets/loja.jpg.asset.json";
-import { useShop } from "./store";
+import { useShop, useProducts } from "./store";
 import { ProductGrid } from "./catalog";
 export function ProductPage({ id }: { id: string }) {
+  const products = useProducts();
   const p = products.find((p) => p.id === id);
   const shop = useShop();
   const [zoom, setZoom] = useState(false);
@@ -115,8 +116,9 @@ export function ProductPage({ id }: { id: string }) {
   );
 }
 export function BagPage() {
+  const products = useProducts();
   const { bag, quantity } = useShop();
-  const message = orderMessage(bag);
+  const message = orderMessage(bag, products);
   return (
     <section className="page-container">
       <div className="page-heading">
@@ -183,7 +185,7 @@ export function BagPage() {
           <aside className="bag-summary">
             <h2>Resumo</h2>
             <p>
-              Subtotal <strong>{money(bagTotal(bag))}</strong>
+              Subtotal <strong>{money(bagTotal(bag, products))}</strong>
             </p>
             <p>Entrega e pagamento a combinar com a loja.</p>
             {message && (
@@ -207,6 +209,7 @@ export function BagPage() {
   );
 }
 export function GiftsPage({ look = false }: { look?: boolean }) {
+  const products = useProducts();
   const [occasion, setOccasion] = useState("");
   const [style, setStyle] = useState("");
   const [budget, setBudget] = useState("");
@@ -343,78 +346,10 @@ export function PolicyPage({ kind }: { kind: "privacidade" | "trocas" | "entrega
     </section>
   );
 }
-export function AdminPage() {
-  const [tab, setTab] = useState("Produtos");
-  return (
-    <section className="page-container">
-      <div className="page-heading">
-        <span className="eyebrow">ÁREA ADMINISTRATIVA</span>
-        <h1>O cuidado começa aqui.</h1>
-        <p>Estrutura demonstrativa · sem edição ou armazenamento no servidor.</p>
-      </div>
-      <div className="admin-notice">
-        <LockKeyhole />
-        <div>
-          <h3>Acesso administrativo ainda não ativado</h3>
-          <p>
-            O cadastro e a edição só serão liberados após configurar Lovable Cloud e acesso
-            autorizado.
-          </p>
-        </div>
-      </div>
-      <div className="category-tabs">
-        {["Produtos", "Categorias", "Campanhas", "Dados da loja"].map((t) => (
-          <Button key={t} variant={tab === t ? "default" : "outline"} onClick={() => setTab(t)}>
-            {t}
-          </Button>
-        ))}
-      </div>
-      {tab === "Produtos" ? (
-        <div className="admin-table">
-          <div className="admin-table-row">
-            <strong>Referência</strong>
-            <strong>Preço</strong>
-            <strong>Estoque</strong>
-            <strong>Situação</strong>
-          </div>
-          {products.map((p) => (
-            <div className="admin-table-row" key={p.id}>
-              <span>{p.name}</span>
-              <span>A confirmar</span>
-              <span>A confirmar</span>
-              <span>Prévia · não comprável</span>
-            </div>
-          ))}
-        </div>
-      ) : (
-        <div className="admin-fields">
-          <h2>{tab}</h2>
-          {(tab === "Categorias"
-            ? ["Brincos", "Colares", "Conjuntos", "Carteiras"]
-            : tab === "Campanhas"
-              ? [
-                  "Natal · Neste Natal, presenteie com brilho.",
-                  "Banner, período e faixas de preço: a configurar",
-                ]
-              : [
-                  "WhatsApp: (16) 98834-9154",
-                  "Instagram: @semijoiasalinereimer",
-                  "Endereço e horários: a confirmar",
-                ]
-          ).map((x) => (
-            <p key={x}>{x}</p>
-          ))}
-        </div>
-      )}
-      <p className="small-note">
-        Nenhuma credencial, informação privada ou alteração administrativa está disponível nesta
-        demonstração.
-      </p>
-    </section>
-  );
-}
+export { AdminPage } from "./admin";
 
 function GiftAdvisor() {
+  const products = useProducts();
   const [occasion, setOccasion] = useState("");
   const [budget, setBudget] = useState("");
   const [preferences, setPreferences] = useState("");

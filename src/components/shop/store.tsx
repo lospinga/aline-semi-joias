@@ -1,6 +1,18 @@
 import { createContext, useContext, useEffect, useState, type ReactNode } from "react";
-import { products, canPurchase, type BagItem } from "@/lib/catalog";
+import { products as fallback, canPurchase, type BagItem, type Product } from "@/lib/catalog";
+import { supabase } from "@/integrations/supabase/client";
+export async function fetchProducts(): Promise<Product[]> {
+  const { data, error } = await supabase.from("products").select("*").eq("visible", true).order("sort_order");
+  if (error || !data) return fallback;
+  return data.map((r) => ({
+    id: r.id, name: r.name, label: r.label, category: r.category, image: r.image,
+    price: r.price === null ? null : Number(r.price), samplePrice: Number(r.sample_price),
+    stock: r.stock, code: r.code, demo: r.demo,
+  }));
+}
 type Store = {
+  products: Product[];
+  reloadProducts: () => void;
   favorites: string[];
   toggleFavorite: (id: string) => void;
   bag: BagItem[];
@@ -12,13 +24,16 @@ export function ShopProvider({ children }: { children: ReactNode }) {
   const [favorites, setFavorites] = useState<string[]>([]);
   const [bag, setBag] = useState<BagItem[]>([]);
   const [ready, setReady] = useState(false);
+  const [products, setProducts] = useState<Product[]>(fallback);
+  const reloadProducts = () => { fetchProducts().then(setProducts); };
+  useEffect(reloadProducts, []);
   useEffect(() => {
     try {
       const f: unknown = JSON.parse(localStorage.getItem("aline-favorites") ?? "[]");
       if (Array.isArray(f))
         setFavorites(
           f.filter(
-            (id): id is string => typeof id === "string" && products.some((p) => p.id === id),
+            (id): id is string => typeof id === "string",
           ),
         );
       const b: unknown = JSON.parse(localStorage.getItem("aline-bag") ?? "[]");
@@ -34,7 +49,7 @@ export function ShopProvider({ children }: { children: ReactNode }) {
               typeof item.quantity !== "number"
             )
               return [];
-            const p = products.find((p) => p.id === item.id);
+            const p = fallback.find((p) => p.id === item.id);
             return p && canPurchase(p)
               ? [
                   {
@@ -77,6 +92,8 @@ export function ShopProvider({ children }: { children: ReactNode }) {
   return (
     <Context.Provider
       value={{
+        products,
+        reloadProducts,
         favorites,
         bag,
         add,
@@ -94,3 +111,4 @@ export function useShop() {
   if (!value) throw new Error("ShopProvider required");
   return value;
 }
+export const useProducts = () => useShop().products;

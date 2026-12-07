@@ -18,11 +18,12 @@ import wallet from "@/assets/carteiras.jpg.asset.json";
 import shop from "@/assets/loja.jpg.asset.json";
 import { InstagramGallery } from "./instagram-gallery";
 import { ProductGrid } from "./catalog";
-import { products } from "@/lib/catalog";
+import { useProducts } from "./store";
 export function Home() {
   const ref = useRef<HTMLVideoElement>(null);
   const [category, setCategory] = useState("Todas");
   const categories = ["Todas", "Brincos", "Colares", "Conjuntos", "Carteiras"];
+  const products = useProducts();
   const featuredProducts = products.filter((p) => category === "Todas" || p.category === category);
   const [paused, setPaused] = useState(true);
   const [muted, setMuted] = useState(true);

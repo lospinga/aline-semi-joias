@@ -1,6 +1,5 @@
 import { createServerFn } from "@tanstack/react-start";
 import { z } from "zod";
-import { products } from "./catalog";
 
 const input = z.object({
   occasion: z.string().trim().min(1).max(80),
@@ -18,6 +17,8 @@ export const recommendGifts = createServerFn({ method: "POST" })
   .inputValidator((d) => input.parse(d))
   .handler(async ({ data }): Promise<GiftAdvice> => {
     const { streamResponse, GatewayError } = await import("@lovable.dev/ai-gateway");
+    const { fetchProducts } = await import("@/components/shop/store");
+    const products = await fetchProducts();
     const catalog = products.map((p) => ({
       id: p.id,
       nome: p.label,

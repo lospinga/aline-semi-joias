@@ -33,7 +33,7 @@ use the editor.
 - Keep the storefront shell and browser-only favorite/bag state in `src/components/shop`; each content URL has a dedicated TanStack route for navigation and metadata.
 - Treat catalog previews as non-purchasable until official code, positive price and stock are confirmed; all bag and WhatsApp operations share the validation in `src/lib/catalog.ts` to prevent inconsistent ordering paths.
 - Reuse the shared catalog cards for the home product showcase, with category filters and disabled preview purchase controls; this keeps presentation examples separate from real ordering without duplicating catalog data.
-- Administration is an explicitly read-only demonstration until Cloud and authorized administrator access are configured; never fake server persistence.
+- Products live in the Cloud `products` table (public reads visible rows, admin-only writes via `has_role`); the shop loads them through `fetchProducts` in `store.tsx` with the static list as fallback. Photos go to the private `product-images` bucket as long-lived signed URLs because the workspace blocks public buckets.
 - Reference uploaded media through asset pointers; only the main page loads the optimized video, while collection imagery uses real extracted frames to avoid duplicate heavy video loads.
 
 - Keep the manually supplied Instagram gallery separate from catalog data and use Embla for swipe, loop and navigation; auto-advance only while visible, unfocused and motion is permitted, without implying a live Instagram connection.

@@ -4,7 +4,7 @@ import { products } from "@/lib/catalog";
 export const Route = createFileRoute("/produto/$id")({
   head: ({ params }) => {
     const p = products.find((p) => p.id === params.id);
-    const title = `${p?.name ?? "Peça não encontrada"} | Aline Reimer`;
+    const title = `${p?.label ?? "Peça"} | Aline Reimer`;
     return {
       meta: [
         { title },

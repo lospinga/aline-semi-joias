@@ -1723,3 +1723,16 @@ select:focus-visible {
 .gift-pick{display:grid;grid-template-columns:84px minmax(0,1fr);gap:1rem;text-align:left;margin-top:1rem}
 .gift-pick img{width:84px;height:84px;object-fit:cover;border-radius:.5rem}
 .gift-pick h3{font-size:1.1rem;margin:0}.gift-pick a{color:#652C40;text-decoration:underline}
+.admin-login{max-width:380px;margin:2rem auto;display:grid;gap:.8rem}
+.admin-login label,.admin-fields-grid label{display:grid;gap:.3rem;font-size:.85rem}
+.admin-login input,.admin-fields-grid input,.admin-fields-grid select{border:1px solid #e4d6d0;border-radius:.4rem;padding:.55rem;font:inherit;background:#fff}
+.admin-editor{display:grid;gap:1.2rem}
+.admin-editor-bar{display:flex;flex-wrap:wrap;gap:.8rem;align-items:center}.admin-editor-bar span{flex:1;min-width:0}
+.admin-status{color:#652C40}
+.admin-product{display:grid;grid-template-columns:140px minmax(0,1fr) auto;gap:1.2rem;border:1px solid #eadfda;border-radius:.8rem;padding:1rem;background:#fff}
+.admin-photo{display:grid;gap:.5rem}.admin-photo img{width:140px;height:140px;object-fit:cover;border-radius:.5rem}
+.admin-upload{display:flex;gap:.3rem;align-items:center;cursor:pointer;color:#652C40;font-size:.85rem}
+.admin-fields-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:.8rem}
+.admin-fields-grid .admin-check{display:flex;align-items:center;gap:.4rem}
+.admin-actions{display:flex;flex-direction:column;gap:.5rem}
+@media(max-width:700px){.admin-product{grid-template-columns:1fr}}

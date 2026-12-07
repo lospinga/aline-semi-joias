@@ -12,3 +12,5 @@
 - [x] Corrigir vídeo para preencher toda a primeira tela, sem margens.
 - [x] Carrossel de apresentação com nove fotos da captura enviada, passagem automática, controles e deslize no celular; sem conexão ao Instagram.
 - [x] Retirar logo sobre o vídeo, alinhar rodapé e destacar seção de produtos com exemplos para apresentação.
+
+- [ ] Liberar acesso de administradora: aguarda a dona criar a conta em /admin e informar o e-mail.
