@@ -9,14 +9,23 @@ import {
   Instagram,
   ArrowUpRight,
   MessageCircle,
-  Navigation,
-  Star,
+  MapPin,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import logo from "@/assets/logo.png.asset.json";
 import { contactUrl } from "@/lib/catalog";
 import { wazeUrl, googleMapsUrl } from "@/lib/store-location";
 import { useShop } from "./store";
+function GoogleLogo() {
+  return (
+    <svg className="google-logo" viewBox="0 0 24 24" aria-hidden="true">
+      <path className="google-blue" d="M21.35 12.2c0-.7-.06-1.4-.18-2.07H12v3.92h5.24a4.48 4.48 0 0 1-1.94 2.94v2.44h3.14c1.84-1.69 2.91-4.19 2.91-7.23Z" />
+      <path className="google-green" d="M12 21.5c2.63 0 4.83-.87 6.44-2.36l-3.14-2.44c-.87.58-1.98.93-3.3.93-2.54 0-4.69-1.71-5.46-4.02H3.3v2.52A9.72 9.72 0 0 0 12 21.5Z" />
+      <path className="google-yellow" d="M6.54 13.61a5.84 5.84 0 0 1 0-3.73V7.36H3.3a9.73 9.73 0 0 0 0 8.77l3.24-2.52Z" />
+      <path className="google-red" d="M12 6.37c1.43 0 2.71.49 3.72 1.46l2.79-2.79A9.35 9.35 0 0 0 12 2.5a9.72 9.72 0 0 0-8.7 5.36l3.24 2.52c.77-2.31 2.92-4.01 5.46-4.01Z" />
+    </svg>
+  );
+}
 export function ShopShell({ children }: { children: ReactNode }) {
   const [menu, setMenu] = useState(false);
   const location = useLocation();
@@ -31,6 +40,19 @@ export function ShopShell({ children }: { children: ReactNode }) {
         </a>
       </div>
       <header className="shop-header">
+        <div className="header-visit" aria-label="Localização e avaliações">
+          <Button variant="ghost" size="sm" asChild>
+            <a href={wazeUrl} target="_blank" rel="noreferrer">
+              <MapPin /> Como chegar
+            </a>
+          </Button>
+          <span className="header-visit-divider" aria-hidden="true" />
+          <Button variant="ghost" size="sm" asChild>
+            <a href={googleMapsUrl} target="_blank" rel="noreferrer" title="Encontrar a loja e suas avaliações no Google">
+              <GoogleLogo /> Avaliações no Google
+            </a>
+          </Button>
+        </div>
         <div className="header-inner">
           <Button
             variant="ghost"
@@ -74,19 +96,6 @@ export function ShopShell({ children }: { children: ReactNode }) {
               </Link>
             </Button>
           </div>
-        </div>
-        <div className="header-visit" aria-label="Visite e avalie a loja">
-          <Button variant="ghost" size="sm" asChild>
-            <a href={wazeUrl} target="_blank" rel="noreferrer">
-              <Navigation /> Como chegar · Waze
-            </a>
-          </Button>
-          <span className="header-visit-divider" aria-hidden="true" />
-          <Button variant="ghost" size="sm" asChild>
-            <a href={googleMapsUrl} target="_blank" rel="noreferrer" title="Encontrar a loja e suas avaliações no Google">
-              <Star /> Loja no Google
-            </a>
-          </Button>
         </div>
         {menu && (
           <nav className="mobile-nav" aria-label="Menu celular">
@@ -142,7 +151,6 @@ export function ShopShell({ children }: { children: ReactNode }) {
         </div>
         <div className="footer-bottom">
           <span>© {new Date().getFullYear()} Aline Reimer Semijoias</span>
-          <span>Vitrine demonstrativa · cadastro oficial em preparação</span>
           <Link to="/admin">Área administrativa</Link>
         </div>
       </footer>

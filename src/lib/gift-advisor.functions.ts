@@ -23,14 +23,14 @@ export const recommendGifts = createServerFn({ method: "POST" })
       id: p.id,
       nome: p.label,
       categoria: p.category,
-      preco_exemplo: p.samplePrice,
+      preco: p.price ?? p.samplePrice,
     }));
     const ids = catalog.map((p) => p.id);
     try {
       const stream = await streamResponse({
         model: "openai/gpt-6-astra",
         instructions:
-          "Você é a consultora de presentes da Aline Reimer Semijoias. Recomende de 1 a 3 peças SOMENTE do catálogo fornecido, respeitando o orçamento (preço de exemplo). Escreva em português do Brasil, tom acolhedor e elegante, frases curtas. Nunca invente materiais, banho, garantia, estoque, promoções ou detalhes que não estejam no catálogo; justifique pela ocasião, estilo e preferências informadas. Se nada couber no orçamento, retorne picks vazio e explique com gentileza na intro.",
+          "Você é a consultora de presentes da Aline Reimer Semijoias. Recomende de 1 a 3 peças SOMENTE do catálogo fornecido, respeitando o orçamento. Escreva em português do Brasil, tom acolhedor e elegante, frases curtas. Nunca invente materiais, banho, garantia, estoque, promoções ou detalhes que não estejam no catálogo; justifique pela ocasião, estilo e preferências informadas. Se nada couber no orçamento, retorne picks vazio e explique com gentileza na intro.",
         input: [
           {
             role: "user",

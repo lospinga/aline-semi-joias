@@ -1,61 +1,51 @@
 import { Link } from "@tanstack/react-router";
-import { Heart, ArrowUpRight, Search } from "lucide-react";
+import { Heart, Search, ShoppingBag } from "lucide-react";
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { canPurchase, money, type Product } from "@/lib/catalog";
-import { useShop, useProducts } from "./store";
+import { useShop } from "./store";
 export function ProductCard({ product: p, showcase = false }: { product: Product; showcase?: boolean }) {
   const { favorites, toggleFavorite, add } = useShop();
   const saved = favorites.includes(p.id);
   return (
-    <article className="product-card">
+    <article className={showcase ? "product-card product-card-showcase" : "product-card"}>
       <div className="product-photo">
-        <Link to="/produto/$id" params={{ id: p.id }}>
-          <img
-            src={p.image}
-            alt={`Cena real do vídeo da loja: ${p.category.toLowerCase()}`}
-            loading="lazy"
-          />
+        <Link to="/produto/$id" params={{ id: p.id }} aria-label={`Ver ${p.label}`}>
+          <img src={p.image} alt={p.label} loading="lazy" />
         </Link>
-        {!showcase && <span className="preview-badge">Prévia da coleção</span>}
+        {canPurchase(p) && (
+          <Button
+            variant="secondary"
+            size="icon"
+            className="product-bag-button"
+            aria-label={`Adicionar ${p.label} à sacola`}
+            onClick={() => add(p.id)}
+          >
+            <ShoppingBag />
+          </Button>
+        )}
         <Button
           variant="secondary"
           size="icon"
           className="favorite-button"
-          aria-label={saved ? `Remover ${p.name} dos favoritos` : `Favoritar ${p.name}`}
+          aria-label={saved ? `Remover ${p.label} dos favoritos` : `Favoritar ${p.label}`}
           aria-pressed={saved}
           onClick={() => toggleFavorite(p.id)}
         >
           <Heart fill={saved ? "currentColor" : "none"} />
         </Button>
       </div>
-      {showcase ? (
-        <div className="product-info product-info-simple">
-          <Link to="/produto/$id" params={{ id: p.id }}>
-            <h3>{p.label}</h3>
-          </Link>
-          <p>{money(p.samplePrice)}</p>
-        </div>
-      ) : (
-      <div className="product-info">
-        <span className="eyebrow">{p.category}</span>
+      <div className="product-info product-info-simple">
         <Link to="/produto/$id" params={{ id: p.id }}>
-          <h3>{p.name}</h3>
+          <h3>{p.label}</h3>
         </Link>
-        <p>{p.price === null ? "Preço e disponibilidade a confirmar" : money(p.price)}</p>
-        <Button variant="link" asChild>
-          <Link to="/produto/$id" params={{ id: p.id }}>
-            Conhecer os detalhes <ArrowUpRight />
-          </Link>
-        </Button>
-        {canPurchase(p) && <Button onClick={() => add(p.id)}>Adicionar à sacola</Button>}
+        <p>{p.price === null ? money(p.samplePrice) : money(p.price)}</p>
       </div>
-      )}
     </article>
   );
 }
 export function ProductGrid({ items: given, showcase = false }: { items?: Product[]; showcase?: boolean }) {
-  const all = useProducts();
+  const all = useShop().products;
   const items = given ?? all;
   return items.length ? (
     <div className="product-grid">
@@ -90,9 +80,10 @@ export function CatalogPage({
       (wallets ? p.category === "Carteiras" : search || favorites || p.category !== "Carteiras") &&
       (!favorites || shop.favorites.includes(p.id)) &&
       (category === "Todas" || p.category === category) &&
-      p.name.toLocaleLowerCase("pt-BR").includes(query.toLocaleLowerCase("pt-BR")),
+      p.label.toLocaleLowerCase("pt-BR").includes(query.toLocaleLowerCase("pt-BR")),
   );
-  if (sort === "name") items = [...items].sort((a, b) => a.name.localeCompare(b.name));
+  if (sort === "name") items = [...items].sort((a, b) => a.label.localeCompare(b.label));
+  if (sort === "price") items = [...items].sort((a, b) => (a.price ?? 0) - (b.price ?? 0));
   const categories = [
     "Todas",
     ...new Set(
@@ -104,25 +95,7 @@ export function CatalogPage({
   return (
     <section className="page-container">
       <div className="page-heading">
-        <span className="eyebrow">ALINE REIMER · COLEÇÕES</span>
-        <h1>
-          {favorites
-            ? "Seus favoritos"
-            : search
-              ? "Encontre seu próximo detalhe"
-              : wallets
-                ? "Elegância que acompanha você."
-                : "Semijoias para a sua essência."}
-        </h1>
-        <p>
-          {wallets
-            ? "Texturas, cores e detalhes que fazem parte de você."
-            : "Descubra as peças que aparecem no vídeo da nossa loja."}
-        </p>
-      </div>
-      <div className="catalog-notice">
-        Vitrine demonstrativa. Imagens reais extraídas do vídeo; nomes de referência provisórios.
-        Preços, códigos e estoque aguardam confirmação.
+        <h1>{favorites ? "Favoritos" : search ? "Buscar" : wallets ? "Carteiras" : "Semijoias"}</h1>
       </div>
       <div className="catalog-toolbar">
         <div className="category-tabs">
@@ -143,20 +116,18 @@ export function CatalogPage({
             <Search size={17} />
             <input
               aria-label="Buscar no catálogo"
-              placeholder="Buscar uma peça"
+              placeholder="Buscar"
               value={query}
               onChange={(e) => setQuery(e.target.value)}
             />
           </label>
           <select aria-label="Ordenar peças" value={sort} onChange={(e) => setSort(e.target.value)}>
-            <option value="collection">Ordem da coleção</option>
+            <option value="collection">Coleção</option>
             <option value="name">Nome: A–Z</option>
+            <option value="price">Menor preço</option>
           </select>
         </div>
       </div>
-      <p className="results-count">
-        {items.length} {items.length === 1 ? "prévia" : "prévias"}
-      </p>
       <ProductGrid items={items} />
     </section>
   );

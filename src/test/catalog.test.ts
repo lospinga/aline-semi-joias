@@ -12,10 +12,16 @@ const confirmed: Product = {
   label: "Teste",
   samplePrice: 1,
 };
-describe("Official catalog safeguards", () => {
-  it("blocks every provisional video preview from ordering", () => {
-    expect(products.length).toBeGreaterThan(0);
-    expect(products.every((p) => !canPurchase(p))).toBe(true);
+describe("Catalog shopping rules", () => {
+  it("enables the four demonstration products requested by the owner", () => {
+    expect(products).toHaveLength(4);
+    expect(products.every(canPurchase)).toBe(true);
+    expect(products.map((p) => [p.label, p.price])).toEqual([
+      ["Colar", 189.9],
+      ["Conjunto", 249.9],
+      ["Brincos", 129.9],
+      ["Carteira", 219.9],
+    ]);
   });
   it("blocks items without a confirmed price", () =>
     expect(canPurchase({ ...confirmed, price: null })).toBe(false));
@@ -23,6 +29,8 @@ describe("Official catalog safeguards", () => {
     expect(canPurchase({ ...confirmed, stock: null })).toBe(false));
   it("blocks items without an official code", () =>
     expect(canPurchase({ ...confirmed, code: null })).toBe(false));
+  it("blocks items not released for sale", () =>
+    expect(canPurchase({ ...confirmed, demo: true })).toBe(false));
   it("uses the owner-confirmed WhatsApp number", () => expect(phone).toBe("5516988349154"));
   it("computes quantities and includes code, name and subtotal in a request", () => {
     const bag = [{ id: "confirmed", quantity: 2 }];
@@ -30,6 +38,15 @@ describe("Official catalog safeguards", () => {
     expect(orderMessage(bag, [confirmed])).toContain("AR01 — Test item | 2 un.");
     expect(orderMessage(bag, [confirmed])).toContain("250,00");
   });
-  it("does not generate orders for previews", () =>
-    expect(orderMessage([{ id: "previa-colar", quantity: 1 }])).toBeNull());
+  it("calculates a demonstration bag with different products and quantities", () => {
+    const bag = [
+      { id: "previa-colar", quantity: 2 },
+      { id: "previa-brincos", quantity: 1 },
+    ];
+    expect(bagTotal(bag)).toBeCloseTo(509.7);
+    expect(orderMessage(bag)).toContain("DEMO-COLAR — Colar | 2 un.");
+    expect(orderMessage(bag)).toContain("DEMO-BRINCOS — Brincos | 1 un.");
+  });
+  it("does not generate orders for unavailable items", () =>
+    expect(orderMessage([{ id: "confirmed", quantity: 1 }], [{ ...confirmed, stock: 0 }])).toBeNull());
 });

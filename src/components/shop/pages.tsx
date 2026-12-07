@@ -14,7 +14,6 @@ import {
   Instagram,
   MapPin,
   Clock,
-  LockKeyhole,
   X,
   Sparkles,
 } from "lucide-react";
@@ -42,7 +41,7 @@ export function ProductPage({ id }: { id: string }) {
       <div className="breadcrumb">
         <Link to="/">Início</Link> /{" "}
         <Link to={p.category === "Carteiras" ? "/carteiras" : "/semijoias"}>{p.category}</Link> /
-        Prévia
+        {p.label}
       </div>
       <div className="product-detail">
         <Button
@@ -54,27 +53,12 @@ export function ProductPage({ id }: { id: string }) {
           <img src={p.image} alt={p.name} />
         </Button>
         <div className="detail-copy">
-          <span className="eyebrow">{p.category} · IMAGEM REAL DA LOJA</span>
-          <h1>{p.name}</h1>
-          <p className="detail-price">{p.price === null ? "Preço a confirmar" : money(p.price)}</p>
-          <p>
-            Uma prévia das peças presentes no vídeo Aline Reimer Semijoias. A foto mostra a
-            exposição real da loja, não uma fotografia individual de produto.
-          </p>
-          <div className="detail-facts">
-            <p>
-              Código <span>A confirmar</span>
-            </p>
-            <p>
-              Estoque <span>A confirmar</span>
-            </p>
-            <p>
-              Materiais e acabamento <span>A confirmar</span>
-            </p>
-          </div>
+          <span className="eyebrow">{p.category}</span>
+          <h1>{p.label}</h1>
+          <p className="detail-price">{p.price === null ? money(p.samplePrice) : money(p.price)}</p>
           <Button size="lg" disabled={!canPurchase(p)} onClick={() => shop.add(p.id)}>
             <ShoppingBag />
-            {canPurchase(p) ? "Adicionar à sacola" : "Aguardando cadastro oficial"}
+            Adicionar à sacola
           </Button>
           <Button variant="outline" size="lg" onClick={() => shop.toggleFavorite(p.id)}>
             <Heart fill={shop.favorites.includes(p.id) ? "currentColor" : "none"} />
@@ -83,10 +67,6 @@ export function ProductPage({ id }: { id: string }) {
           <a href={contactUrl} target="_blank" rel="noreferrer" className="editorial-link">
             <MessageCircle size={16} /> Tirar uma dúvida pelo WhatsApp
           </a>
-          <p className="small-note">
-            Nome de referência provisório. Compra indisponível até confirmação de preço, código e
-            estoque.
-          </p>
         </div>
       </div>
       <div className="section-heading">
@@ -129,7 +109,7 @@ export function BagPage() {
         <div className="empty-state">
           <ShoppingBag />
           <h2>Seu próximo detalhe está por aqui.</h2>
-          <p>Sua sacola ainda está vazia. As prévias aguardam cadastro oficial para compra.</p>
+          <p>Sua sacola está vazia.</p>
           <Button size="lg" asChild>
             <Link to="/semijoias">
               Explorar coleção <ArrowRight />
@@ -195,13 +175,11 @@ export function BagPage() {
                   target="_blank"
                   rel="noreferrer"
                 >
-                  Solicitar pelo WhatsApp <MessageCircle />
+                  Finalizar no WhatsApp <MessageCircle />
                 </a>
               </Button>
             )}
-            <p className="small-note">
-              Esta é uma solicitação de disponibilidade, não uma confirmação de pedido ou pagamento.
-            </p>
+
           </aside>
         </div>
       )}
@@ -255,9 +233,7 @@ export function GiftsPage({ look = false }: { look?: boolean }) {
               Adicionar combinação à sacola
             </Button>
           </div>
-          <p className="catalog-notice">
-            As combinações estarão disponíveis após confirmação dos preços e estoques.
-          </p>
+
         </>
       ) : (
         <div className="gift-guide">
@@ -410,7 +386,7 @@ function GiftAdvisor() {
               <div key={p.id} className="gift-pick">
                 <img src={p.image} alt={p.label} />
                 <div>
-                  <h3>{p.label} · {money(p.samplePrice)}</h3>
+                  <h3>{p.label} · {money(p.price ?? p.samplePrice)}</h3>
                   <p>{pick.reason}</p>
                   <Link to="/produto/$id" params={{ id: p.id }}>Ver peça</Link>
                 </div>

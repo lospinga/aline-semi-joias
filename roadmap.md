@@ -6,7 +6,8 @@
 - [x] Nossa loja, políticas e estrutura administrativa demonstrativa.
 - [x] Verificação no celular e computador.
 - [x] Configurar WhatsApp oficial 5516988349154 e verificar contato.
-- [ ] Publicar catálogo comprável — aguarda preços, códigos e estoque oficiais.
+- [x] Ativar quatro produtos DEMO com preços e estoque fictícios para testar sacola, quantidades, total e solicitação pelo WhatsApp.
+- [ ] Substituir produtos, preços, códigos e estoques DEMO pelos dados oficiais.
 - [x] Substituir abertura dividida por vídeo em tela cheia e destacar Instagram.
 - [ ] Liberar edição administrativa persistente — aguarda configuração do Lovable Cloud e acesso administrativo.
 - [x] Corrigir vídeo para preencher toda a primeira tela, sem margens.
@@ -18,3 +19,4 @@
 - [x] Ativar Como chegar no Waze com o endereço informado pela proprietária.
 - [x] Adicionar acesso à loja no Google pelo nome e endereço informados.
 - [ ] Abrir diretamente o formulário de avaliação — aguarda link direto de avaliação do Google; botão atual abre a busca da loja no Maps.
+- [x] Aumentar a logo em 40%, integrar localização e Google ao cabeçalho principal e simplificar textos da loja.

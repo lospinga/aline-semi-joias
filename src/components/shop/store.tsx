@@ -20,12 +20,36 @@ type Store = {
   quantity: (id: string, n: number) => void;
 };
 const Context = createContext<Store | null>(null);
+function parseBag(value: unknown): BagItem[] {
+  if (!Array.isArray(value)) return [];
+  return value.flatMap((item: unknown) => {
+    if (
+      typeof item !== "object" || item === null || !("id" in item) || !("quantity" in item) ||
+      typeof item.id !== "string" || typeof item.quantity !== "number" || !Number.isFinite(item.quantity)
+    ) return [];
+    return [{ id: item.id, quantity: Math.max(1, Math.floor(item.quantity)) }];
+  });
+}
+function validateBag(bag: BagItem[], catalog: Product[]): BagItem[] {
+  return bag.flatMap((item) => {
+    const p = catalog.find((product) => product.id === item.id);
+    return p && canPurchase(p)
+      ? [{ id: item.id, quantity: Math.min(item.quantity, p.stock ?? 0) }]
+      : [];
+  });
+}
 export function ShopProvider({ children }: { children: ReactNode }) {
   const [favorites, setFavorites] = useState<string[]>([]);
   const [bag, setBag] = useState<BagItem[]>([]);
   const [ready, setReady] = useState(false);
+  const [productsLoaded, setProductsLoaded] = useState(false);
   const [products, setProducts] = useState<Product[]>(fallback);
-  const reloadProducts = () => { fetchProducts().then(setProducts); };
+  const reloadProducts = () => {
+    fetchProducts().then((catalog) => {
+      setProducts(catalog);
+      setProductsLoaded(true);
+    });
+  };
   useEffect(reloadProducts, []);
   useEffect(() => {
     try {
@@ -37,32 +61,13 @@ export function ShopProvider({ children }: { children: ReactNode }) {
           ),
         );
       const b: unknown = JSON.parse(localStorage.getItem("aline-bag") ?? "[]");
-      if (Array.isArray(b))
-        setBag(
-          b.flatMap((item: unknown) => {
-            if (
-              typeof item !== "object" ||
-              item === null ||
-              !("id" in item) ||
-              !("quantity" in item) ||
-              typeof item.id !== "string" ||
-              typeof item.quantity !== "number"
-            )
-              return [];
-            const p = fallback.find((p) => p.id === item.id);
-            return p && canPurchase(p)
-              ? [
-                  {
-                    id: item.id,
-                    quantity: Math.max(1, Math.min(Math.floor(item.quantity), p.stock ?? 0)),
-                  },
-                ]
-              : [];
-          }),
-        );
+      setBag(parseBag(b));
     } catch {}
     setReady(true);
   }, []);
+  useEffect(() => {
+    if (productsLoaded) setBag((old) => validateBag(old, products));
+  }, [productsLoaded, products]);
   useEffect(() => {
     if (ready) {
       localStorage.setItem("aline-favorites", JSON.stringify(favorites));

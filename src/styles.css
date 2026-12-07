@@ -42,6 +42,10 @@
   --product-photo-shadow-active: 0 14px 32px color-mix(in oklab, var(--primary) 18%, transparent);
   --header-surface: color-mix(in oklab, var(--background) 93%, transparent);
   --favorite-shadow: 0 5px 10px -2px color-mix(in oklab, var(--primary) 20%, transparent);
+  --google-blue: #4285f4;
+  --google-green: #34a853;
+  --google-yellow: #fbbc05;
+  --google-red: #ea4335;
 }
 * {
   box-sizing: border-box;
@@ -136,13 +140,13 @@ select:focus-visible {
   margin: auto;
   padding: 14px 48px;
   display: grid;
-  grid-template-columns: 190px minmax(0, 1fr) 130px;
+  grid-template-columns: 250px minmax(0, 1fr) 130px;
   align-items: center;
   gap: 30px;
 }
 .brand img {
-  width: 160px;
-  height: 78px;
+  width: 224px;
+  height: 96px;
   object-fit: contain;
 }
 .desktop-nav {
@@ -176,8 +180,9 @@ select:focus-visible {
   align-items: center;
   justify-content: center;
   gap: 16px;
-  padding: 0 16px 8px;
+  padding: 5px 16px 0;
   color: var(--primary);
+  border-bottom: 1px solid var(--border);
 }
 .header-visit :is(button, a) {
   font-size: 11px;
@@ -191,6 +196,13 @@ select:focus-visible {
   width: 14px;
   height: 14px;
 }
+.google-logo {
+  flex-shrink: 0;
+}
+.google-blue { fill: var(--google-blue); }
+.google-green { fill: var(--google-green); }
+.google-yellow { fill: var(--google-yellow); }
+.google-red { fill: var(--google-red); }
 .header-visit-divider {
   height: 14px;
   width: 1px;
@@ -479,6 +491,29 @@ select:focus-visible {
   box-shadow: var(--favorite-shadow);
 }
 .favorite-button svg {
+  height: 14px;
+  width: 14px;
+}
+.product-bag-button {
+  position: absolute;
+  left: 3px;
+  bottom: 14%;
+  border-radius: 50%;
+  height: 36px;
+  width: 36px;
+  min-width: 36px;
+  min-height: 36px;
+  max-width: 36px;
+  max-height: 36px;
+  aspect-ratio: 1;
+  padding: 0;
+  flex-shrink: 0;
+  border: 1px solid var(--border);
+  background: var(--background);
+  color: var(--primary);
+  box-shadow: var(--favorite-shadow);
+}
+.product-bag-button svg {
   height: 14px;
   width: 14px;
 }
@@ -965,12 +1000,13 @@ select:focus-visible {
 }
 @media (max-width: 1000px) {
   .header-inner {
-    padding: 12px 25px;
-    grid-template-columns: 140px 1fr 120px;
+    padding: 8px 25px;
+    grid-template-columns: 224px 1fr 120px;
     gap: 15px;
   }
   .brand img {
-    width: 135px;
+    width: 224px;
+    height: 82px;
   }
   .desktop-nav {
     gap: 18px;
@@ -1029,8 +1065,8 @@ select:focus-visible {
     gap: 5px;
   }
   .brand img {
-    width: 130px;
-    height: 66px;
+    width: 182px;
+    height: 72px;
     margin: auto;
   }
   .mobile-menu {
@@ -1185,7 +1221,8 @@ select:focus-visible {
   .product-info {
     padding: 12px 0;
   }
-  .favorite-button {
+  .favorite-button,
+  .product-bag-button {
     width: 32px;
     height: 32px;
     min-width: 32px;
@@ -1592,11 +1629,12 @@ select:focus-visible {
     grid-template-columns: 32px minmax(0, 1fr) 108px;
   }
   .storefront-home .brand {
-    width: 140px;
+    width: 196px;
     justify-self: center;
   }
   .storefront-home .brand img {
-    height: 55px;
+    width: 196px;
+    height: 72px;
   }
   .storefront-home .whatsapp-float {
     bottom: 105px;
@@ -1787,7 +1825,7 @@ select:focus-visible {
 }
 .product-info-simple{text-align:center;gap:.25rem;align-items:center}
 .product-info-simple h3{font-size:1.25rem}
-.product-info-simple p{color:var(--primary);font-weight:500}
+.product-info-simple p{color:var(--primary);font-weight:500;font-size:12px}
 .christmas-section img{object-fit:cover;object-position:center}
 .gift-guide textarea{width:100%;border:1px solid #e4d6d0;border-radius:.5rem;padding:.7rem;font:inherit;background:#fff}
 .gift-pick{display:grid;grid-template-columns:84px minmax(0,1fr);gap:1rem;text-align:left;margin-top:1rem}
