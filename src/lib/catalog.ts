@@ -13,6 +13,8 @@ export type Product = {
   demo: boolean;
   label: string;
   samplePrice: number;
+  /** Price confirmed by the store on WhatsApp; can be requested without a listed price. */
+  consult?: boolean;
 };
 export const products: Product[] = [
   {
@@ -69,25 +71,28 @@ export const contactUrl = `https://wa.me/${phone}`;
 export const money = (n: number) =>
   new Intl.NumberFormat("pt-BR", { style: "currency", currency: "BRL" }).format(n);
 export function canPurchase(p: Product) {
-  return (
-    !p.demo && p.price !== null && p.price > 0 && p.stock !== null && p.stock > 0 && Boolean(p.code)
-  );
+  if (p.demo || !p.code || p.stock === null || p.stock <= 0) return false;
+  return p.consult === true || (p.price !== null && p.price > 0);
 }
 export type BagItem = { id: string; quantity: number };
 export function bagTotal(bag: BagItem[], catalog: Product[] = products) {
   return bag.reduce((sum, item) => {
     const p = catalog.find((p) => p.id === item.id);
-    return sum + (p && canPurchase(p) ? (p.price ?? 0) * item.quantity : 0);
+    return sum + (p && canPurchase(p) && !p.consult ? (p.price ?? 0) * item.quantity : 0);
   }, 0);
 }
 export function orderMessage(bag: BagItem[], catalog: Product[] = products) {
   const valid = bag.flatMap((item) => {
     const p = catalog.find((p) => p.id === item.id);
     return p && canPurchase(p)
-      ? [`${p.code} — ${p.name} | ${item.quantity} un. | ${money((p.price ?? 0) * item.quantity)}`]
+      ? [
+          `${p.code} — ${p.name} | ${item.quantity} un. | ${p.consult ? "valor a consultar" : money((p.price ?? 0) * item.quantity)}`,
+        ]
       : [];
   });
   return valid.length
     ? `Olá, Aline! Gostaria de consultar a disponibilidade destas peças:\n\n${valid.join("\n")}\n\nSubtotal: ${money(bagTotal(bag, catalog))}\nPodemos combinar as condições de entrega e pagamento?`
     : null;
 }
+export const priceLabel = (p: Product) =>
+  p.consult ? null : money(p.price ?? p.samplePrice);

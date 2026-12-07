@@ -1,14 +1,16 @@
 import { createContext, useContext, useEffect, useState, type ReactNode } from "react";
 import { products as fallback, canPurchase, type BagItem, type Product } from "@/lib/catalog";
 import { supabase } from "@/integrations/supabase/client";
+import { lookbookProducts } from "@/lib/lookbook";
 export async function fetchProducts(): Promise<Product[]> {
   const { data, error } = await supabase.from("products").select("*").eq("visible", true).order("sort_order");
-  if (error || !data) return fallback;
-  return data.map((r) => ({
+  if (error || !data) return [...fallback, ...lookbookProducts];
+  const rows: Product[] = data.map((r) => ({
     id: r.id, name: r.name, label: r.label, category: r.category, image: r.image,
     price: r.price === null ? null : Number(r.price), samplePrice: Number(r.sample_price),
     stock: r.stock, code: r.code, demo: r.demo,
   }));
+  return [...rows, ...lookbookProducts];
 }
 type Store = {
   products: Product[];
@@ -43,7 +45,7 @@ export function ShopProvider({ children }: { children: ReactNode }) {
   const [bag, setBag] = useState<BagItem[]>([]);
   const [ready, setReady] = useState(false);
   const [productsLoaded, setProductsLoaded] = useState(false);
-  const [products, setProducts] = useState<Product[]>(fallback);
+  const [products, setProducts] = useState<Product[]>([...fallback, ...lookbookProducts]);
   const reloadProducts = () => {
     fetchProducts().then((catalog) => {
       setProducts(catalog);

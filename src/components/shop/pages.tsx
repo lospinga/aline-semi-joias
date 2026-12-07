@@ -18,7 +18,7 @@ import {
   Sparkles,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { canPurchase, contactUrl, money, bagTotal, orderMessage } from "@/lib/catalog";
+import { canPurchase, contactUrl, money, priceLabel, bagTotal, orderMessage } from "@/lib/catalog";
 import shopImage from "@/assets/loja.jpg.asset.json";
 import { useShop, useProducts } from "./store";
 import { ProductGrid } from "./catalog";
@@ -55,7 +55,7 @@ export function ProductPage({ id }: { id: string }) {
         <div className="detail-copy">
           <span className="eyebrow">{p.category}</span>
           <h1>{p.label}</h1>
-          <p className="detail-price">{p.price === null ? money(p.samplePrice) : money(p.price)}</p>
+          <p className="detail-price">{priceLabel(p) ?? "Valor sob consulta"}</p>
           <Button size="lg" disabled={!canPurchase(p)} onClick={() => shop.add(p.id)}>
             <ShoppingBag />
             Adicionar à sacola
@@ -128,7 +128,7 @@ export function BagPage() {
                   <div>
                     <h3>{p.name}</h3>
                     <p>
-                      {p.code} · {money(p.price ?? 0)}
+                      {p.code} · {priceLabel(p) ?? "sob consulta"}
                     </p>
                     <div className="quantity">
                       <Button
@@ -167,6 +167,9 @@ export function BagPage() {
             <p>
               Subtotal <strong>{money(bagTotal(bag, products))}</strong>
             </p>
+            {bag.some((i) => products.find((p) => p.id === i.id)?.consult) && (
+              <p>Peças sob consulta: valor confirmado pelo WhatsApp.</p>
+            )}
             <p>Entrega e pagamento a combinar com a loja.</p>
             {message && (
               <Button size="lg" asChild>
@@ -386,7 +389,7 @@ function GiftAdvisor() {
               <div key={p.id} className="gift-pick">
                 <img src={p.image} alt={p.label} />
                 <div>
-                  <h3>{p.label} · {money(p.price ?? p.samplePrice)}</h3>
+                  <h3>{p.label}{priceLabel(p) ? ` · ${priceLabel(p)}` : ""}</h3>
                   <p>{pick.reason}</p>
                   <Link to="/produto/$id" params={{ id: p.id }}>Ver peça</Link>
                 </div>

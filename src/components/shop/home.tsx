@@ -17,15 +17,9 @@ import christmas from "@/assets/instagram/presente.webp.asset.json";
 import wallet from "@/assets/carteiras.jpg.asset.json";
 import shop from "@/assets/loja.jpg.asset.json";
 import { InstagramGallery } from "./instagram-gallery";
-import { ProductGrid } from "./catalog";
-import { useProducts } from "./store";
 import { CollectionCategories, CollectionLookbook } from "./collections";
 export function Home() {
   const ref = useRef<HTMLVideoElement>(null);
-  const [category, setCategory] = useState("Todas");
-  const categories = ["Todas", "Brincos", "Colares", "Conjuntos", "Carteiras"];
-  const products = useProducts();
-  const featuredProducts = products.filter((p) => category === "Todas" || p.category === category);
   const [paused, setPaused] = useState(true);
   const [muted, setMuted] = useState(true);
   useEffect(() => {
@@ -93,24 +87,6 @@ export function Home() {
         </div>
       </section>
       <CollectionCategories />
-      <section className="collection-section home-shop" aria-labelledby="home-shop-title">
-        <div className="section-heading">
-          <div>
-            <h2 id="home-shop-title">Semijoias e acessórios</h2>
-          </div>
-          <Link to="/semijoias" className="editorial-link">
-            Ver coleção <ArrowUpRight size={17} />
-          </Link>
-        </div>
-        <div className="home-shop-tabs" role="group" aria-label="Categorias de produtos">
-          {categories.map((c) => (
-            <Button key={c} variant={category === c ? "default" : "ghost"} aria-pressed={category === c} onClick={() => setCategory(c)}>
-              {c}
-            </Button>
-          ))}
-        </div>
-        <ProductGrid items={featuredProducts} showcase />
-      </section>
       <CollectionLookbook />
       <InstagramGallery />
       <div className="values-strip">

@@ -2,9 +2,8 @@ import { Link } from "@tanstack/react-router";
 import { Heart, Search, ShoppingBag } from "lucide-react";
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
-import { canPurchase, money, type Product } from "@/lib/catalog";
+import { canPurchase, priceLabel, type Product } from "@/lib/catalog";
 import { useShop } from "./store";
-import { CollectionLookbook } from "./collections";
 export function ProductCard({ product: p, showcase = false }: { product: Product; showcase?: boolean }) {
   const { favorites, toggleFavorite, add } = useShop();
   const saved = favorites.includes(p.id);
@@ -40,7 +39,7 @@ export function ProductCard({ product: p, showcase = false }: { product: Product
         <Link to="/produto/$id" params={{ id: p.id }}>
           <h3>{p.label}</h3>
         </Link>
-        <p>{p.price === null ? money(p.samplePrice) : money(p.price)}</p>
+        {priceLabel(p) && <p>{priceLabel(p)}</p>}
       </div>
     </article>
   );
@@ -137,9 +136,6 @@ export function CatalogPage({
           </select>
         </div>
       </div>
-      {!search && !favorites && (
-        <CollectionLookbook category={wallets ? "Carteiras" : category} embedded />
-      )}
       <ProductGrid items={items} />
     </section>
   );

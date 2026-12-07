@@ -1703,162 +1703,232 @@ select:focus-visible {
   }
 }
 
+/* Categorias: anéis dourados compactos, estilo "stories" */
 .collection-categories {
-  padding-bottom: 30px;
+  padding-top: 26px;
+  padding-bottom: 8px;
 }
 .collection-category-grid {
-  display: grid;
-  grid-template-columns: repeat(6, minmax(0, 1fr));
-  gap: 16px;
+  display: flex;
+  justify-content: center;
+  gap: 22px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.collection-category-grid::-webkit-scrollbar {
+  display: none;
 }
 .collection-category-card {
-  display: block;
-  min-width: 0;
+  flex: 0 0 auto;
+  width: 92px;
   color: var(--primary);
   text-align: center;
 }
 .collection-category-photo {
   display: block;
-  aspect-ratio: 3 / 4;
-  overflow: hidden;
-  border: 1px solid var(--border);
-  border-radius: 100px 100px 4px 4px;
-  background: var(--secondary);
+  aspect-ratio: 1;
+  padding: 3px;
+  border-radius: 50%;
+  background: conic-gradient(from 210deg, var(--gold), var(--rose), var(--gold), color-mix(in oklab, var(--gold) 40%, white), var(--gold));
   box-shadow: var(--product-photo-shadow);
-  transition: border-color 300ms ease, box-shadow 300ms ease;
 }
 .collection-category-photo img {
   width: 100%;
   height: 100%;
+  border: 3px solid var(--background);
+  border-radius: 50%;
   object-fit: cover;
-  object-position: center 45%;
   transition: transform 500ms ease;
 }
 .collection-category-name {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 5px;
-  margin-top: 13px;
-  font-family: var(--font-display);
-  font-size: 20px;
-  line-height: 1.1;
-}
-.collection-category-name svg {
-  color: var(--rose);
+  display: block;
+  margin-top: 8px;
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
 }
 .collection-category-card:focus-visible {
-  outline-offset: 6px;
+  outline-offset: 4px;
 }
-.collection-lookbook.embedded {
-  margin: 34px 0 42px;
-  padding-top: 34px;
-  border-top: 1px solid var(--border);
+
+/* Coleção: molduras em arco com fio dourado e botão + */
+.lookbook {
+  padding-top: 40px;
 }
-.collection-lookbook-grid {
+.lookbook .section-heading {
+  align-items: baseline;
+  margin-bottom: 14px;
+}
+.lookbook-tabs {
+  display: flex;
+  gap: 6px;
+  margin-bottom: 22px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.lookbook-tabs::-webkit-scrollbar {
+  display: none;
+}
+.lookbook-tabs button {
+  flex: 0 0 auto;
+  padding: 7px 15px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--primary);
+  font-size: 12px;
+  letter-spacing: 0.04em;
+  cursor: pointer;
+  transition: background 200ms ease, color 200ms ease;
+}
+.lookbook-tabs button[aria-pressed="true"] {
+  border-color: var(--primary);
+  background: var(--primary);
+  color: var(--primary-foreground);
+}
+.lookbook-rail {
   display: grid;
-  grid-template-columns: repeat(5, minmax(0, 1fr));
-  gap: 12px;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 34px 22px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
 }
-.collection-lookbook-card {
+.look-card {
+  position: relative;
+  min-width: 0;
+}
+.look-card:nth-child(4n + 2),
+.look-card:nth-child(4n + 4) {
+  transform: translateY(28px);
+}
+.look-frame {
   position: relative;
   display: block;
-  aspect-ratio: 9 / 13;
+  aspect-ratio: 3 / 4.3;
   overflow: hidden;
-  border-radius: 4px;
+  border-radius: 999px 999px 18px 18px;
   background: var(--secondary);
   box-shadow: var(--product-photo-shadow);
 }
-.collection-lookbook-card img {
+.look-frame::after {
+  position: absolute;
+  inset: 7px;
+  border: 1px solid color-mix(in oklab, var(--gold) 70%, white);
+  border-radius: 999px 999px 13px 13px;
+  content: "";
+  pointer-events: none;
+}
+.look-frame img {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  transition: transform 500ms ease;
+  transition: transform 700ms ease;
 }
-.collection-lookbook-card > span {
+.look-media {
+  position: relative;
+}
+.look-add {
   position: absolute;
-  right: 0;
-  bottom: 0;
-  left: 0;
-  padding: 28px 12px 12px;
-  background: linear-gradient(transparent, var(--overlay));
+  right: 12px;
+  bottom: 14px;
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border: 0;
+  border-radius: 50%;
+  background: color-mix(in oklab, var(--background) 88%, transparent);
+  backdrop-filter: blur(8px);
+  color: var(--primary);
+  box-shadow: 0 6px 16px color-mix(in oklab, var(--primary) 22%, transparent);
+  cursor: pointer;
+  transition: transform 200ms ease, background 200ms ease, color 200ms ease;
+}
+.look-add svg {
+  width: 18px;
+  height: 18px;
+}
+.look-add[data-added] {
+  background: var(--primary);
   color: var(--primary-foreground);
-  font-size: 10px;
-  letter-spacing: 1px;
-  text-transform: uppercase;
+}
+.look-add:active {
+  transform: scale(0.92);
+}
+.look-caption {
+  padding: 12px 4px 0;
+  text-align: center;
+}
+.look-caption span {
+  color: var(--gold);
+  font-family: var(--font-display);
+  font-size: 13px;
+  font-style: italic;
+}
+.look-caption h3 {
+  margin: 2px 0 0;
+  color: var(--primary);
+  font-family: var(--font-display);
+  font-size: 19px;
+  font-weight: 500;
+  line-height: 1.15;
 }
 @media (hover: hover) {
-  .collection-category-card:hover .collection-category-photo {
-    border-color: var(--rose);
-    box-shadow: var(--product-photo-shadow-active);
-  }
   .collection-category-card:hover img,
-  .collection-lookbook-card:hover img {
-    transform: scale(1.04);
+  .look-card:hover .look-frame img {
+    transform: scale(1.06);
   }
-}
-@media (max-width: 1000px) {
-  .collection-category-grid {
-    gap: 12px;
-  }
-  .collection-category-name {
-    font-size: 17px;
+  .look-add:hover {
+    background: var(--primary);
+    color: var(--primary-foreground);
   }
 }
 @media (max-width: 640px) {
   .collection-categories {
-    padding-bottom: 12px;
+    padding-top: 18px;
   }
   .collection-category-grid {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 20px 10px;
-  }
-  .collection-category-photo {
-    border-radius: 70px 70px 3px 3px;
-  }
-  .collection-category-name {
-    gap: 2px;
-    margin-top: 9px;
-    font-size: 16px;
-  }
-  .collection-category-name svg {
-    width: 11px;
-    height: 11px;
-  }
-  .collection-lookbook.embedded {
-    margin: 24px 0 32px;
-    padding-top: 24px;
-  }
-  .collection-lookbook-grid {
-    display: flex;
-    gap: 10px;
+    justify-content: flex-start;
+    gap: 14px;
     margin-right: -20px;
     padding-right: 20px;
-    overflow-x: auto;
-    scroll-snap-type: x mandatory;
-    scrollbar-width: none;
-    -webkit-overflow-scrolling: touch;
   }
-  .collection-lookbook-grid::-webkit-scrollbar {
-    display: none;
+  .collection-category-card {
+    width: 66px;
   }
-  .collection-lookbook-card {
-    flex: 0 0 42%;
-    scroll-snap-align: start;
+  .collection-category-name {
+    font-size: 9px;
   }
-  .collection-lookbook-card > span {
-    padding: 22px 10px 10px;
-    font-size: 8px;
+  .lookbook {
+    padding-top: 26px;
+  }
+  .lookbook-rail {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 26px 12px;
+  }
+  .look-card:nth-child(4n + 2),
+  .look-card:nth-child(4n + 4) {
+    transform: none;
+  }
+  .look-card:nth-child(even) {
+    transform: translateY(22px);
+  }
+  .look-add {
+    right: 8px;
+    bottom: 10px;
+    width: 34px;
+    height: 34px;
+  }
+  .look-caption h3 {
+    font-size: 16px;
   }
 }
 @media (prefers-reduced-motion: reduce) {
-  .collection-category-photo,
   .collection-category-photo img,
-  .collection-lookbook-card img {
+  .look-frame img,
+  .look-add {
     transition: none;
-  }
-  .collection-lookbook-grid {
-    scroll-snap-type: none;
   }
 }
 

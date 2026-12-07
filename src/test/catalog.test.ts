@@ -50,3 +50,12 @@ describe("Catalog shopping rules", () => {
   it("does not generate orders for unavailable items", () =>
     expect(orderMessage([{ id: "confirmed", quantity: 1 }], [{ ...confirmed, stock: 0 }])).toBeNull());
 });
+describe("Photo pieces without a listed price", () => {
+  const photo: Product = { ...confirmed, id: "look", price: null, consult: true, code: "AR-01" };
+  it("can be added to the bag without a price", () => expect(canPurchase(photo)).toBe(true));
+  it("adds nothing to the subtotal and asks the price on WhatsApp", () => {
+    const bag = [{ id: "look", quantity: 1 }, { id: "confirmed", quantity: 1 }];
+    expect(bagTotal(bag, [photo, confirmed])).toBe(125);
+    expect(orderMessage(bag, [photo, confirmed])).toContain("AR-01 — Test item | 1 un. | valor a consultar");
+  });
+});
