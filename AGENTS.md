@@ -33,7 +33,7 @@ use the editor.
 - Keep store directions in a shared browser-safe location module so destination links use the same confirmed address.
 - Keep the storefront shell and browser-only favorite/bag state in `src/components/shop`; each content URL has a dedicated TanStack route for navigation and metadata.
 - All bag and WhatsApp operations share the validation in `src/lib/catalog.ts`; only products explicitly released for sale with a code, positive price and stock can be ordered.
-- Reuse the shared catalog cards for the home product showcase, with category filters and circular add-to-bag controls; the four DEMO products exercise the complete shopping flow until the owner replaces them with real inventory.
+- The four DEMO products are hidden (visible=false) at the owner's request; the shop shows the lookbook pieces until real inventory is added.
 - Products live in the Cloud `products` table (public reads visible rows, admin-only writes via `has_role`); the shop loads them through `fetchProducts` in `store.tsx` with the static list as fallback. Photos go to the private `product-images` bucket as long-lived signed URLs because the workspace blocks public buckets.
 - Reference uploaded media through asset pointers; only the main page loads the optimized video, while collection imagery uses real extracted frames to avoid duplicate heavy video loads.
 
