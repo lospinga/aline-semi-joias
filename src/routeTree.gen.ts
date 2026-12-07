@@ -10,33 +10,206 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AdminRouteImport } from './routes/admin'
+import { Route as BuscaRouteImport } from './routes/busca'
+import { Route as CarteirasRouteImport } from './routes/carteiras'
+import { Route as EntregasRouteImport } from './routes/entregas'
+import { Route as FavoritosRouteImport } from './routes/favoritos'
+import { Route as MonteSeuLookRouteImport } from './routes/monte-seu-look'
+import { Route as NossaLojaRouteImport } from './routes/nossa-loja'
+import { Route as PresentesRouteImport } from './routes/presentes'
+import { Route as PrivacidadeRouteImport } from './routes/privacidade'
+import { Route as SacolaRouteImport } from './routes/sacola'
+import { Route as SemijoiasRouteImport } from './routes/semijoias'
+import { Route as TrocasRouteImport } from './routes/trocas'
+import { Route as ProdutoIdRouteImport } from './routes/produto.$id'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AdminRoute = AdminRouteImport.update({
+  id: '/admin',
+  path: '/admin',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const BuscaRoute = BuscaRouteImport.update({
+  id: '/busca',
+  path: '/busca',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CarteirasRoute = CarteirasRouteImport.update({
+  id: '/carteiras',
+  path: '/carteiras',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const EntregasRoute = EntregasRouteImport.update({
+  id: '/entregas',
+  path: '/entregas',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const FavoritosRoute = FavoritosRouteImport.update({
+  id: '/favoritos',
+  path: '/favoritos',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const MonteSeuLookRoute = MonteSeuLookRouteImport.update({
+  id: '/monte-seu-look',
+  path: '/monte-seu-look',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const NossaLojaRoute = NossaLojaRouteImport.update({
+  id: '/nossa-loja',
+  path: '/nossa-loja',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PresentesRoute = PresentesRouteImport.update({
+  id: '/presentes',
+  path: '/presentes',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PrivacidadeRoute = PrivacidadeRouteImport.update({
+  id: '/privacidade',
+  path: '/privacidade',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SacolaRoute = SacolaRouteImport.update({
+  id: '/sacola',
+  path: '/sacola',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SemijoiasRoute = SemijoiasRouteImport.update({
+  id: '/semijoias',
+  path: '/semijoias',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const TrocasRoute = TrocasRouteImport.update({
+  id: '/trocas',
+  path: '/trocas',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ProdutoIdRoute = ProdutoIdRouteImport.update({
+  id: '/produto/$id',
+  path: '/produto/$id',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/admin': typeof AdminRoute
+  '/busca': typeof BuscaRoute
+  '/carteiras': typeof CarteirasRoute
+  '/entregas': typeof EntregasRoute
+  '/favoritos': typeof FavoritosRoute
+  '/monte-seu-look': typeof MonteSeuLookRoute
+  '/nossa-loja': typeof NossaLojaRoute
+  '/presentes': typeof PresentesRoute
+  '/privacidade': typeof PrivacidadeRoute
+  '/sacola': typeof SacolaRoute
+  '/semijoias': typeof SemijoiasRoute
+  '/trocas': typeof TrocasRoute
+  '/produto/$id': typeof ProdutoIdRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/admin': typeof AdminRoute
+  '/busca': typeof BuscaRoute
+  '/carteiras': typeof CarteirasRoute
+  '/entregas': typeof EntregasRoute
+  '/favoritos': typeof FavoritosRoute
+  '/monte-seu-look': typeof MonteSeuLookRoute
+  '/nossa-loja': typeof NossaLojaRoute
+  '/presentes': typeof PresentesRoute
+  '/privacidade': typeof PrivacidadeRoute
+  '/sacola': typeof SacolaRoute
+  '/semijoias': typeof SemijoiasRoute
+  '/trocas': typeof TrocasRoute
+  '/produto/$id': typeof ProdutoIdRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/admin': typeof AdminRoute
+  '/busca': typeof BuscaRoute
+  '/carteiras': typeof CarteirasRoute
+  '/entregas': typeof EntregasRoute
+  '/favoritos': typeof FavoritosRoute
+  '/monte-seu-look': typeof MonteSeuLookRoute
+  '/nossa-loja': typeof NossaLojaRoute
+  '/presentes': typeof PresentesRoute
+  '/privacidade': typeof PrivacidadeRoute
+  '/sacola': typeof SacolaRoute
+  '/semijoias': typeof SemijoiasRoute
+  '/trocas': typeof TrocasRoute
+  '/produto/$id': typeof ProdutoIdRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths:
+    | '/'
+    | '/admin'
+    | '/busca'
+    | '/carteiras'
+    | '/entregas'
+    | '/favoritos'
+    | '/monte-seu-look'
+    | '/nossa-loja'
+    | '/presentes'
+    | '/privacidade'
+    | '/sacola'
+    | '/semijoias'
+    | '/trocas'
+    | '/produto/$id'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to:
+    | '/'
+    | '/admin'
+    | '/busca'
+    | '/carteiras'
+    | '/entregas'
+    | '/favoritos'
+    | '/monte-seu-look'
+    | '/nossa-loja'
+    | '/presentes'
+    | '/privacidade'
+    | '/sacola'
+    | '/semijoias'
+    | '/trocas'
+    | '/produto/$id'
+  id:
+    | '__root__'
+    | '/'
+    | '/admin'
+    | '/busca'
+    | '/carteiras'
+    | '/entregas'
+    | '/favoritos'
+    | '/monte-seu-look'
+    | '/nossa-loja'
+    | '/presentes'
+    | '/privacidade'
+    | '/sacola'
+    | '/semijoias'
+    | '/trocas'
+    | '/produto/$id'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AdminRoute: typeof AdminRoute
+  BuscaRoute: typeof BuscaRoute
+  CarteirasRoute: typeof CarteirasRoute
+  EntregasRoute: typeof EntregasRoute
+  FavoritosRoute: typeof FavoritosRoute
+  MonteSeuLookRoute: typeof MonteSeuLookRoute
+  NossaLojaRoute: typeof NossaLojaRoute
+  PresentesRoute: typeof PresentesRoute
+  PrivacidadeRoute: typeof PrivacidadeRoute
+  SacolaRoute: typeof SacolaRoute
+  SemijoiasRoute: typeof SemijoiasRoute
+  TrocasRoute: typeof TrocasRoute
+  ProdutoIdRoute: typeof ProdutoIdRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +221,115 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/admin': {
+      id: '/admin'
+      path: '/admin'
+      fullPath: '/admin'
+      preLoaderRoute: typeof AdminRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/busca': {
+      id: '/busca'
+      path: '/busca'
+      fullPath: '/busca'
+      preLoaderRoute: typeof BuscaRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/carteiras': {
+      id: '/carteiras'
+      path: '/carteiras'
+      fullPath: '/carteiras'
+      preLoaderRoute: typeof CarteirasRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/entregas': {
+      id: '/entregas'
+      path: '/entregas'
+      fullPath: '/entregas'
+      preLoaderRoute: typeof EntregasRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/favoritos': {
+      id: '/favoritos'
+      path: '/favoritos'
+      fullPath: '/favoritos'
+      preLoaderRoute: typeof FavoritosRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/monte-seu-look': {
+      id: '/monte-seu-look'
+      path: '/monte-seu-look'
+      fullPath: '/monte-seu-look'
+      preLoaderRoute: typeof MonteSeuLookRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/nossa-loja': {
+      id: '/nossa-loja'
+      path: '/nossa-loja'
+      fullPath: '/nossa-loja'
+      preLoaderRoute: typeof NossaLojaRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/presentes': {
+      id: '/presentes'
+      path: '/presentes'
+      fullPath: '/presentes'
+      preLoaderRoute: typeof PresentesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/privacidade': {
+      id: '/privacidade'
+      path: '/privacidade'
+      fullPath: '/privacidade'
+      preLoaderRoute: typeof PrivacidadeRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/sacola': {
+      id: '/sacola'
+      path: '/sacola'
+      fullPath: '/sacola'
+      preLoaderRoute: typeof SacolaRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/semijoias': {
+      id: '/semijoias'
+      path: '/semijoias'
+      fullPath: '/semijoias'
+      preLoaderRoute: typeof SemijoiasRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/trocas': {
+      id: '/trocas'
+      path: '/trocas'
+      fullPath: '/trocas'
+      preLoaderRoute: typeof TrocasRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/produto/$id': {
+      id: '/produto/$id'
+      path: '/produto/$id'
+      fullPath: '/produto/$id'
+      preLoaderRoute: typeof ProdutoIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AdminRoute: AdminRoute,
+  BuscaRoute: BuscaRoute,
+  CarteirasRoute: CarteirasRoute,
+  EntregasRoute: EntregasRoute,
+  FavoritosRoute: FavoritosRoute,
+  MonteSeuLookRoute: MonteSeuLookRoute,
+  NossaLojaRoute: NossaLojaRoute,
+  PresentesRoute: PresentesRoute,
+  PrivacidadeRoute: PrivacidadeRoute,
+  SacolaRoute: SacolaRoute,
+  SemijoiasRoute: SemijoiasRoute,
+  TrocasRoute: TrocasRoute,
+  ProdutoIdRoute: ProdutoIdRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

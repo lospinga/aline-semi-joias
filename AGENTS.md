@@ -28,3 +28,9 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Store architecture
+- Keep the storefront shell and browser-only favorite/bag state in `src/components/shop`; each content URL has a dedicated TanStack route for navigation and metadata.
+- Treat catalog previews as non-purchasable until official code, positive price and stock are confirmed; all bag and WhatsApp operations share the validation in `src/lib/catalog.ts` to prevent inconsistent ordering paths.
+- Administration is an explicitly read-only demonstration until Cloud and authorized administrator access are configured; never fake server persistence.
+- Reference uploaded media through asset pointers; only the main page loads the optimized video, while collection imagery uses real extracted frames to avoid duplicate heavy video loads.
