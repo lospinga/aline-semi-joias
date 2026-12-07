@@ -2087,3 +2087,40 @@ select:focus-visible {
     flex: 0 0 100%;
   }
 }
+/* Cabeçalho mobile compacto: logo maior, sem botão de menu (categorias já ficam abaixo) */
+@media (max-width: 640px) {
+  .mobile-menu,
+  .mobile-nav {
+    display: none !important;
+  }
+  .shop-header,
+  .storefront-home .shop-header {
+    gap: 0 2px;
+    padding: 2px 8px;
+  }
+  .brand img,
+  .storefront-home .brand img {
+    width: 180px;
+    height: 76px;
+    object-fit: contain;
+    object-position: left center;
+  }
+  .header-visit > :is(button, a),
+  .location-summary,
+  .header-actions a {
+    width: 28px;
+    height: 28px;
+    min-height: 28px;
+  }
+  .category-nav {
+    gap: 16px;
+    padding: 0 0 5px;
+  }
+}
+@media (max-width: 370px) {
+  .brand img,
+  .storefront-home .brand img {
+    width: 164px;
+    height: 70px;
+  }
+}
