@@ -21,3 +21,5 @@
 - [ ] Abrir diretamente o formulário de avaliação — aguarda link direto de avaliação do Google; botão atual abre a busca da loja no Maps.
 - [x] Aumentar a logo em 40%, integrar localização e Google ao cabeçalho principal e simplificar textos da loja.
 - [x] Ampliar e alinhar a logo à esquerda; adicionar seletor Waze/Google Maps e menu de categorias ao cabeçalho.
+- [x] Mover o menu de categorias para logo abaixo da logo na abertura do celular.
+- [x] Publicar a versão atual com o menu no cabeçalho.
