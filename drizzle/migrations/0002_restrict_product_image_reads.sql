@@ -1,0 +1,2 @@
+drop policy "Anyone reads product images" on storage.objects;
+create policy "Admins read product images" on storage.objects for select to authenticated using (bucket_id = 'product-images' and public.has_role(auth.uid(), 'admin'));
