@@ -11,12 +11,16 @@ export type Product = {
   stock: number | null;
   code: string | null;
   demo: boolean;
+  label: string;
+  samplePrice: number;
 };
 export const products: Product[] = [
   {
     id: "previa-colar",
     name: "Colares · prévia 01",
     category: "Colares",
+    label: "Colar",
+    samplePrice: 189.9,
     image: colar.url,
     price: null,
     stock: null,
@@ -27,6 +31,8 @@ export const products: Product[] = [
     id: "previa-conjunto",
     name: "Conjuntos · prévia 02",
     category: "Conjuntos",
+    label: "Conjunto",
+    samplePrice: 249.9,
     image: conjunto.url,
     price: null,
     stock: null,
@@ -37,6 +43,8 @@ export const products: Product[] = [
     id: "previa-brincos",
     name: "Brincos · prévia 03",
     category: "Brincos",
+    label: "Brincos",
+    samplePrice: 129.9,
     image: brincos.url,
     price: null,
     stock: null,
@@ -47,6 +55,8 @@ export const products: Product[] = [
     id: "previa-carteira",
     name: "Carteiras · prévia 04",
     category: "Carteiras",
+    label: "Carteira",
+    samplePrice: 219.9,
     image: carteiras.url,
     price: null,
     stock: null,

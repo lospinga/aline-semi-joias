@@ -1,5 +1,5 @@
 import { Link } from "@tanstack/react-router";
-import { Heart, ArrowUpRight, Search, ShoppingBag } from "lucide-react";
+import { Heart, ArrowUpRight, Search } from "lucide-react";
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { products, canPurchase, money, type Product } from "@/lib/catalog";
@@ -17,7 +17,7 @@ export function ProductCard({ product: p, showcase = false }: { product: Product
             loading="lazy"
           />
         </Link>
-        <span className="preview-badge">Prévia da coleção</span>
+        {!showcase && <span className="preview-badge">Prévia da coleção</span>}
         <Button
           variant="secondary"
           size="icon"
@@ -29,6 +29,14 @@ export function ProductCard({ product: p, showcase = false }: { product: Product
           <Heart fill={saved ? "currentColor" : "none"} />
         </Button>
       </div>
+      {showcase ? (
+        <div className="product-info product-info-simple">
+          <Link to="/produto/$id" params={{ id: p.id }}>
+            <h3>{p.label}</h3>
+          </Link>
+          <p>{money(p.samplePrice)}</p>
+        </div>
+      ) : (
       <div className="product-info">
         <span className="eyebrow">{p.category}</span>
         <Link to="/produto/$id" params={{ id: p.id }}>
@@ -41,12 +49,8 @@ export function ProductCard({ product: p, showcase = false }: { product: Product
           </Link>
         </Button>
         {canPurchase(p) && <Button onClick={() => add(p.id)}>Adicionar à sacola</Button>}
-        {showcase && !canPurchase(p) && (
-          <Button variant="outline" className="preview-purchase" disabled>
-            <ShoppingBag /> Disponível em breve
-          </Button>
-        )}
       </div>
+      )}
     </article>
   );
 }

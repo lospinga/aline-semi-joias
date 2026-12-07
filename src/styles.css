@@ -1715,3 +1715,7 @@ select:focus-visible {
     font-size: 8px;
   }
 }
+.product-info-simple{text-align:center;gap:.25rem;align-items:center}
+.product-info-simple h3{font-size:1.25rem}
+.product-info-simple p{color:#652C40;font-weight:500}
+.christmas-section img{object-fit:cover;object-position:center}

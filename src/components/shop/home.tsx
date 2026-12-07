@@ -1,7 +1,6 @@
 import { Link } from "@tanstack/react-router";
 import { useEffect, useRef, useState } from "react";
 import {
-  ArrowRight,
   ArrowUpRight,
   Pause,
   Play,
@@ -14,7 +13,7 @@ import {
 import { Button } from "@/components/ui/button";
 import video from "@/assets/loja.mp4.asset.json";
 import cover from "@/assets/capa.jpg.asset.json";
-import christmas from "@/assets/natal.jpg.asset.json";
+import christmas from "@/assets/instagram/presente.webp.asset.json";
 import wallet from "@/assets/carteiras.jpg.asset.json";
 import shop from "@/assets/loja.jpg.asset.json";
 import { InstagramGallery } from "./instagram-gallery";
@@ -58,20 +57,13 @@ export function Home() {
         />
         <div className="immersive-shade" />
         <div className="immersive-content">
-          <span className="immersive-label">ALINE REIMER SEMIJOIAS</span>
-          <h1>
+                    <h1>
             Sua essência em cada <em>detalhe.</em>
           </h1>
-          <p>Semijoias e acessórios para iluminar seu estilo.</p>
           <div className="immersive-actions">
-            <Button size="lg" variant="cinema" asChild>
-              <Link to="/semijoias">
-                Explorar coleção <ArrowRight />
-              </Link>
-            </Button>
             <Button size="lg" variant="cinemaOutline" asChild>
               <Link to="/presentes">
-                <Gift /> Encontrar meu presente
+                <Gift /> Encontrar meu presente de Natal
               </Link>
             </Button>
           </div>
@@ -101,7 +93,6 @@ export function Home() {
       <section className="collection-section home-shop" aria-labelledby="home-shop-title">
         <div className="section-heading">
           <div>
-            <span className="eyebrow">ALINE REIMER · COLEÇÃO</span>
             <h2 id="home-shop-title">Semijoias e acessórios</h2>
           </div>
           <Link to="/semijoias" className="editorial-link">
@@ -115,7 +106,6 @@ export function Home() {
             </Button>
           ))}
         </div>
-        <p className="home-shop-note">Prévia da coleção · preços e disponibilidade em breve.</p>
         <ProductGrid items={featuredProducts} showcase />
       </section>
       <InstagramGallery />
@@ -133,7 +123,7 @@ export function Home() {
       <section className="christmas-section">
         <img
           src={christmas.url}
-          alt="Árvore de Natal e decoração real da loja Aline Reimer"
+          alt="Presente embalado com laço Aline Reimer"
           loading="lazy"
         />
         <div className="christmas-copy">
