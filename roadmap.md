@@ -23,3 +23,4 @@
 - [x] Ampliar e alinhar a logo à esquerda; adicionar seletor Waze/Google Maps e menu de categorias ao cabeçalho.
 - [x] Mover o menu de categorias para logo abaixo da logo na abertura do celular.
 - [x] Publicar a versão atual com o menu no cabeçalho.
+- [x] Levar localização e Google para a linha da logo no celular, com a logo encostada à esquerda.

@@ -1978,17 +1978,18 @@ select:focus-visible {
 }
 @media (max-width: 640px) {
   .immersive-controls {
-    top: 205px;
+    top: 170px;
   }
   .shop-header,
   .storefront-home .shop-header {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    padding: 4px 10px;
+    gap: 0 5px;
+    padding: 4px 8px;
   }
   .storefront-home .shop-header {
-    padding-top: 12px;
+    padding-top: 10px;
   }
   .header-inner,
   .storefront-home .header-inner {
@@ -1999,31 +2000,71 @@ select:focus-visible {
     order: 1;
     width: auto;
     justify-self: auto;
+    margin-left: -4px;
   }
   .brand img,
   .storefront-home .brand img {
-    width: 230px;
-    height: 96px;
+    width: 152px;
+    height: 64px;
     margin: 0;
   }
   .header-tools {
     display: contents;
   }
-  .header-actions {
+  .header-visit {
     order: 2;
+    flex: 0 0 auto;
+    justify-content: flex-start;
+    gap: 2px;
+    padding: 0;
+    border-top: 0;
+  }
+  .header-visit-divider {
+    display: none;
+  }
+  .location-label,
+  .visit-label {
+    display: none;
+  }
+  .location-summary {
+    width: 30px;
+    min-height: 30px;
+    padding: 0;
+    justify-content: center;
+  }
+  .header-visit > :is(button, a) {
+    min-height: 30px;
+    height: 30px;
+    width: 30px;
+    padding: 0;
+    justify-content: center;
+  }
+  .header-actions {
+    order: 3;
     margin-left: auto;
+    gap: 0;
+  }
+  .header-actions a {
+    height: 30px;
+    width: 30px;
+  }
+  .header-actions svg {
+    height: 16px;
+    width: 16px;
   }
   .mobile-menu {
-    order: 3;
+    order: 4;
+    height: 28px;
+    width: 28px;
   }
   .category-nav {
-    order: 4;
+    order: 5;
     flex: 0 0 100%;
     display: flex;
     flex-wrap: nowrap;
     justify-content: flex-start;
-    gap: 20px;
-    padding: 0 0 7px;
+    gap: 18px;
+    padding: 0 0 6px;
     overflow-x: auto;
     scrollbar-width: none;
   }
@@ -2032,24 +2073,11 @@ select:focus-visible {
   }
   .category-nav a {
     flex: 0 0 auto;
-    padding-top: 9px;
+    padding-top: 8px;
     font-size: 10px;
   }
   .category-nav-divider {
     display: none;
-  }
-  .header-visit {
-    order: 5;
-    flex: 0 0 100%;
-    justify-content: flex-start;
-    gap: 8px;
-    padding: 2px 0 4px;
-    border-top: 1px solid var(--border);
-  }
-  .location-summary,
-  .header-visit :is(button, a) {
-    min-height: 32px;
-    font-size: 10px;
   }
   .location-options {
     top: calc(100% + 3px);

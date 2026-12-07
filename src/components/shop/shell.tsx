@@ -62,8 +62,10 @@ export function ShopShell({ children }: { children: ReactNode }) {
           <div className="header-tools">
             <div className="header-visit" aria-label="Localização e avaliações">
               <details className="location-menu">
-                <summary className="location-summary">
-                  <MapPin /> Localização <ChevronDown />
+                <summary className="location-summary" aria-label="Localização">
+                  <MapPin />
+                  <span className="location-label">Localização</span>
+                  <ChevronDown />
                 </summary>
                 <div className="location-options">
                   <a href={wazeUrl} target="_blank" rel="noreferrer">
@@ -76,8 +78,15 @@ export function ShopShell({ children }: { children: ReactNode }) {
               </details>
               <span className="header-visit-divider" aria-hidden="true" />
               <Button variant="ghost" size="sm" asChild>
-                <a href={googleMapsUrl} target="_blank" rel="noreferrer" title="Encontrar a loja e suas avaliações no Google">
-                  <GoogleLogo /> Avaliações no Google
+                <a
+                  href={googleMapsUrl}
+                  target="_blank"
+                  rel="noreferrer"
+                  title="Encontrar a loja e suas avaliações no Google"
+                  aria-label="Avaliações no Google"
+                >
+                  <GoogleLogo />
+                  <span className="visit-label">Avaliações no Google</span>
                 </a>
               </Button>
             </div>
