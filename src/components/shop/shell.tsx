@@ -9,10 +9,13 @@ import {
   Instagram,
   ArrowUpRight,
   MessageCircle,
+  Navigation,
+  Star,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import logo from "@/assets/logo.png.asset.json";
 import { contactUrl } from "@/lib/catalog";
+import { wazeUrl } from "@/lib/store-location";
 import { useShop } from "./store";
 export function ShopShell({ children }: { children: ReactNode }) {
   const [menu, setMenu] = useState(false);
@@ -38,11 +41,9 @@ export function ShopShell({ children }: { children: ReactNode }) {
           >
             {menu ? <X /> : <Menu />}
           </Button>
-          {!home && (
-            <Link to="/" className="brand">
-              <img src={logo.url} alt="Aline Reimer Semijoias" />
-            </Link>
-          )}
+          <Link to="/" className="brand">
+            <img src={logo.url} alt="Aline Reimer Semijoias" />
+          </Link>
           <nav className="desktop-nav" aria-label="Navegação principal">
             <Link to="/" activeProps={{ className: "active" }} activeOptions={{ exact: true }}>
               Início
@@ -73,6 +74,17 @@ export function ShopShell({ children }: { children: ReactNode }) {
               </Link>
             </Button>
           </div>
+        </div>
+        <div className="header-visit" aria-label="Visite e avalie a loja">
+          <Button variant="ghost" size="sm" asChild>
+            <a href={wazeUrl} target="_blank" rel="noreferrer">
+              <Navigation /> Como chegar · Waze
+            </a>
+          </Button>
+          <span className="header-visit-divider" aria-hidden="true" />
+          <Button variant="ghost" size="sm" disabled title="Aguardando link de avaliação da loja">
+            <Star /> Avaliar no Google
+          </Button>
         </div>
         {menu && (
           <nav className="mobile-nav" aria-label="Menu celular">

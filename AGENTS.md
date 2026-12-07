@@ -30,6 +30,7 @@ use the editor.
 <!-- LOVABLE:END -->
 
 ## Store architecture
+- Keep store directions in a shared browser-safe location module so destination links use the same confirmed address.
 - Keep the storefront shell and browser-only favorite/bag state in `src/components/shop`; each content URL has a dedicated TanStack route for navigation and metadata.
 - Treat catalog previews as non-purchasable until official code, positive price and stock are confirmed; all bag and WhatsApp operations share the validation in `src/lib/catalog.ts` to prevent inconsistent ordering paths.
 - Reuse the shared catalog cards for the home product showcase, with category filters and disabled preview purchase controls; this keeps presentation examples separate from real ordering without duplicating catalog data.

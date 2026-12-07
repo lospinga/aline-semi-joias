@@ -14,3 +14,6 @@
 - [x] Retirar logo sobre o vídeo, alinhar rodapé e destacar seção de produtos com exemplos para apresentação.
 
 - [ ] Liberar acesso de administradora: aguarda a dona criar a conta em /admin e informar o e-mail.
+- [x] Cabeçalho branco com transparência leve e logo; fotos e favoritos circulares com sombra suave.
+- [x] Ativar Como chegar no Waze com o endereço informado pela proprietária.
+- [ ] Ativar avaliação no Google — aguarda link da loja no Google.
