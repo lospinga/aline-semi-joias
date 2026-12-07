@@ -20,3 +20,4 @@
 - [x] Adicionar acesso à loja no Google pelo nome e endereço informados.
 - [ ] Abrir diretamente o formulário de avaliação — aguarda link direto de avaliação do Google; botão atual abre a busca da loja no Maps.
 - [x] Aumentar a logo em 40%, integrar localização e Google ao cabeçalho principal e simplificar textos da loja.
+- [x] Ampliar e alinhar a logo à esquerda; adicionar seletor Waze/Google Maps e menu de categorias ao cabeçalho.

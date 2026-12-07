@@ -10,6 +10,8 @@ import {
   ArrowUpRight,
   MessageCircle,
   MapPin,
+  Navigation,
+  ChevronDown,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import logo from "@/assets/logo.png.asset.json";
@@ -26,6 +28,19 @@ function GoogleLogo() {
     </svg>
   );
 }
+function CategoryLinks({ onNavigate }: { onNavigate?: () => void }) {
+  return (
+    <>
+      <Link to="/semijoias" onClick={onNavigate}>Todos</Link>
+      <Link to="/semijoias" search={{ categoria: "Brincos" }} onClick={onNavigate}>Brincos</Link>
+      <Link to="/semijoias" search={{ categoria: "Colares" }} onClick={onNavigate}>Colares</Link>
+      <Link to="/semijoias" search={{ categoria: "Conjuntos" }} onClick={onNavigate}>Conjuntos</Link>
+      <Link to="/semijoias" search={{ categoria: "Pulseiras" }} onClick={onNavigate}>Pulseiras</Link>
+      <Link to="/semijoias" search={{ categoria: "Anéis" }} onClick={onNavigate}>Anéis</Link>
+      <Link to="/carteiras" onClick={onNavigate}>Carteiras</Link>
+    </>
+  );
+}
 export function ShopShell({ children }: { children: ReactNode }) {
   const [menu, setMenu] = useState(false);
   const location = useLocation();
@@ -40,77 +55,73 @@ export function ShopShell({ children }: { children: ReactNode }) {
         </a>
       </div>
       <header className="shop-header">
-        <div className="header-visit" aria-label="Localização e avaliações">
-          <Button variant="ghost" size="sm" asChild>
-            <a href={wazeUrl} target="_blank" rel="noreferrer">
-              <MapPin /> Como chegar
-            </a>
-          </Button>
-          <span className="header-visit-divider" aria-hidden="true" />
-          <Button variant="ghost" size="sm" asChild>
-            <a href={googleMapsUrl} target="_blank" rel="noreferrer" title="Encontrar a loja e suas avaliações no Google">
-              <GoogleLogo /> Avaliações no Google
-            </a>
-          </Button>
-        </div>
         <div className="header-inner">
-          <Button
-            variant="ghost"
-            size="icon"
-            className="mobile-menu"
-            aria-label={menu ? "Fechar menu" : "Abrir menu"}
-            onClick={() => setMenu(!menu)}
-          >
-            {menu ? <X /> : <Menu />}
-          </Button>
-          <Link to="/" className="brand">
+          <Link to="/" className="brand" aria-label="Aline Reimer Semijoias · Início">
             <img src={logo.url} alt="Aline Reimer Semijoias" />
           </Link>
-          <nav className="desktop-nav" aria-label="Navegação principal">
-            <Link to="/" activeProps={{ className: "active" }} activeOptions={{ exact: true }}>
-              Início
-            </Link>
-            <Link to="/semijoias">Semijoias</Link>
-            <Link to="/carteiras">Carteiras</Link>
-            <Link to="/presentes">Presentes</Link>
-            <Link to="/nossa-loja">Nossa loja</Link>
-          </nav>
-          <div className="header-actions">
-            <Button variant="ghost" size="icon" asChild>
-              <Link to="/busca" aria-label="Buscar peças">
-                <Search />
-              </Link>
-            </Button>
-            <Button variant="ghost" size="icon" asChild>
-              <Link to="/favoritos" aria-label="Favoritos">
-                <Heart />
-                {favorites.length > 0 && <span className="count">{favorites.length}</span>}
-              </Link>
-            </Button>
-            <Button variant="ghost" size="icon" asChild>
-              <Link to="/sacola" aria-label="Sacola">
-                <ShoppingBag />
-                {bag.length > 0 && (
-                  <span className="count">{bag.reduce((n, i) => n + i.quantity, 0)}</span>
-                )}
-              </Link>
+          <div className="header-tools">
+            <div className="header-visit" aria-label="Localização e avaliações">
+              <details className="location-menu">
+                <summary className="location-summary">
+                  <MapPin /> Localização <ChevronDown />
+                </summary>
+                <div className="location-options">
+                  <a href={wazeUrl} target="_blank" rel="noreferrer">
+                    <Navigation /> Abrir no Waze
+                  </a>
+                  <a href={googleMapsUrl} target="_blank" rel="noreferrer">
+                    <GoogleLogo /> Abrir no Google Maps
+                  </a>
+                </div>
+              </details>
+              <span className="header-visit-divider" aria-hidden="true" />
+              <Button variant="ghost" size="sm" asChild>
+                <a href={googleMapsUrl} target="_blank" rel="noreferrer" title="Encontrar a loja e suas avaliações no Google">
+                  <GoogleLogo /> Avaliações no Google
+                </a>
+              </Button>
+            </div>
+            <div className="header-actions">
+              <Button variant="ghost" size="icon" asChild>
+                <Link to="/busca" aria-label="Buscar peças"><Search /></Link>
+              </Button>
+              <Button variant="ghost" size="icon" asChild>
+                <Link to="/favoritos" aria-label="Favoritos">
+                  <Heart />
+                  {favorites.length > 0 && <span className="count">{favorites.length}</span>}
+                </Link>
+              </Button>
+              <Button variant="ghost" size="icon" asChild>
+                <Link to="/sacola" aria-label="Sacola">
+                  <ShoppingBag />
+                  {bag.length > 0 && <span className="count">{bag.reduce((n, i) => n + i.quantity, 0)}</span>}
+                </Link>
+              </Button>
+            </div>
+            <Button
+              variant="ghost"
+              size="icon"
+              className="mobile-menu"
+              aria-label={menu ? "Fechar menu" : "Abrir menu"}
+              aria-expanded={menu}
+              onClick={() => setMenu(!menu)}
+            >
+              {menu ? <X /> : <Menu />}
             </Button>
           </div>
         </div>
+        <nav className="desktop-nav category-nav" aria-label="Categorias de produtos">
+          <CategoryLinks />
+          <span className="category-nav-divider" aria-hidden="true" />
+          <Link to="/presentes">Presentes</Link>
+          <Link to="/nossa-loja">Nossa loja</Link>
+        </nav>
         {menu && (
-          <nav className="mobile-nav" aria-label="Menu celular">
-            {[
-              { to: "/", label: "Início" },
-              { to: "/semijoias", label: "Semijoias" },
-              { to: "/carteiras", label: "Carteiras" },
-              { to: "/presentes", label: "Presentes" },
-              { to: "/nossa-loja", label: "Nossa loja" },
-            ].map((item) => (
-              <Link key={item.to} to={item.to} onClick={() => setMenu(false)}>
-                {item.label}
-                <ArrowUpRight size={16} />
-              </Link>
-            ))}
+          <nav className="mobile-nav" aria-label="Menu de categorias">
+            <Link to="/" onClick={() => setMenu(false)}>Início <ArrowUpRight size={16} /></Link>
+            <CategoryLinks onNavigate={() => setMenu(false)} />
+            <Link to="/presentes" onClick={() => setMenu(false)}>Presentes <ArrowUpRight size={16} /></Link>
+            <Link to="/nossa-loja" onClick={() => setMenu(false)}>Nossa loja <ArrowUpRight size={16} /></Link>
           </nav>
         )}
       </header>
@@ -131,14 +142,8 @@ export function ShopShell({ children }: { children: ReactNode }) {
           <div className="footer-column">
             <h3>Estamos por perto</h3>
             <Link to="/nossa-loja">Nossa loja</Link>
-            <a href={contactUrl} target="_blank" rel="noreferrer">
-              WhatsApp <ArrowUpRight size={13} />
-            </a>
-            <a
-              href="https://www.instagram.com/semijoiasalinereimer/"
-              target="_blank"
-              rel="noreferrer"
-            >
+            <a href={contactUrl} target="_blank" rel="noreferrer">WhatsApp <ArrowUpRight size={13} /></a>
+            <a href="https://www.instagram.com/semijoiasalinereimer/" target="_blank" rel="noreferrer">
               <Instagram size={14} /> Instagram
             </a>
           </div>

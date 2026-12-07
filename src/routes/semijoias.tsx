@@ -1,6 +1,10 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { CatalogPage } from "@/components/shop/catalog";
 export const Route = createFileRoute("/semijoias")({
+  validateSearch: (search: Record<string, unknown>): { categoria?: string } => {
+    const categoria = search["categoria"];
+    return typeof categoria === "string" && categoria ? { categoria } : {};
+  },
   head: () => ({
     meta: [
       { title: "Semijoias | Aline Reimer Semijoias" },
@@ -14,5 +18,10 @@ export const Route = createFileRoute("/semijoias")({
       { name: "twitter:card", content: "summary_large_image" },
     ],
   }),
-  component: () => <CatalogPage />,
+  component: SemijoiasPage,
 });
+function SemijoiasPage() {
+  const { categoria } = Route.useSearch();
+  const selected = categoria ?? "Todas";
+  return <CatalogPage key={selected} initialCategory={selected} />;
+}

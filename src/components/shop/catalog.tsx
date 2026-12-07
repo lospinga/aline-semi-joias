@@ -65,14 +65,16 @@ export function CatalogPage({
   wallets = false,
   search = false,
   favorites = false,
+  initialCategory = "Todas",
 }: {
   wallets?: boolean;
   search?: boolean;
   favorites?: boolean;
+  initialCategory?: string;
 }) {
   const shop = useShop();
   const products = shop.products;
-  const [category, setCategory] = useState("Todas");
+  const [category, setCategory] = useState(initialCategory);
   const [query, setQuery] = useState("");
   const [sort, setSort] = useState("collection");
   let items = products.filter(
@@ -84,14 +86,19 @@ export function CatalogPage({
   );
   if (sort === "name") items = [...items].sort((a, b) => a.label.localeCompare(b.label));
   if (sort === "price") items = [...items].sort((a, b) => (a.price ?? 0) - (b.price ?? 0));
-  const categories = [
-    "Todas",
-    ...new Set(
-      products
-        .filter((p) => (wallets ? p.category === "Carteiras" : p.category !== "Carteiras"))
-        .map((p) => p.category),
-    ),
-  ];
+  const categories = wallets
+    ? ["Todas", "Carteiras"]
+    : [
+        ...new Set([
+          "Todas",
+          "Brincos",
+          "Colares",
+          "Conjuntos",
+          "Pulseiras",
+          "Anéis",
+          ...products.filter((p) => p.category !== "Carteiras").map((p) => p.category),
+        ]),
+      ];
   return (
     <section className="page-container">
       <div className="page-heading">
