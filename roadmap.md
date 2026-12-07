@@ -16,4 +16,5 @@
 - [ ] Liberar acesso de administradora: aguarda a dona criar a conta em /admin e informar o e-mail.
 - [x] Cabeçalho branco com transparência leve e logo; fotos e favoritos circulares com sombra suave.
 - [x] Ativar Como chegar no Waze com o endereço informado pela proprietária.
-- [ ] Ativar avaliação no Google — aguarda link da loja no Google.
+- [x] Adicionar acesso à loja no Google pelo nome e endereço informados.
+- [ ] Abrir diretamente o formulário de avaliação — aguarda link direto de avaliação do Google; botão atual abre a busca da loja no Maps.

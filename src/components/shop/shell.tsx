@@ -15,7 +15,7 @@ import {
 import { Button } from "@/components/ui/button";
 import logo from "@/assets/logo.png.asset.json";
 import { contactUrl } from "@/lib/catalog";
-import { wazeUrl } from "@/lib/store-location";
+import { wazeUrl, googleMapsUrl } from "@/lib/store-location";
 import { useShop } from "./store";
 export function ShopShell({ children }: { children: ReactNode }) {
   const [menu, setMenu] = useState(false);
@@ -82,8 +82,10 @@ export function ShopShell({ children }: { children: ReactNode }) {
             </a>
           </Button>
           <span className="header-visit-divider" aria-hidden="true" />
-          <Button variant="ghost" size="sm" disabled title="Aguardando link de avaliação da loja">
-            <Star /> Avaliar no Google
+          <Button variant="ghost" size="sm" asChild>
+            <a href={googleMapsUrl} target="_blank" rel="noreferrer" title="Encontrar a loja e suas avaliações no Google">
+              <Star /> Loja no Google
+            </a>
           </Button>
         </div>
         {menu && (
