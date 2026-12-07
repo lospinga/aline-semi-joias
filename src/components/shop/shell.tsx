@@ -38,9 +38,11 @@ export function ShopShell({ children }: { children: ReactNode }) {
           >
             {menu ? <X /> : <Menu />}
           </Button>
-          <Link to="/" className="brand">
-            <img src={logo.url} alt="Aline Reimer Semijoias" />
-          </Link>
+          {!home && (
+            <Link to="/" className="brand">
+              <img src={logo.url} alt="Aline Reimer Semijoias" />
+            </Link>
+          )}
           <nav className="desktop-nav" aria-label="Navegação principal">
             <Link to="/" activeProps={{ className: "active" }} activeOptions={{ exact: true }}>
               Início
@@ -92,18 +94,18 @@ export function ShopShell({ children }: { children: ReactNode }) {
       <main>{children}</main>
       <footer className="shop-footer">
         <div className="footer-top">
-          <div>
+          <div className="footer-brand">
             <img src={logo.url} alt="Aline Reimer Semijoias" />
             <p>Sua essência em cada detalhe.</p>
           </div>
-          <div>
+          <div className="footer-column">
             <h3>Descubra</h3>
             <Link to="/semijoias">Semijoias</Link>
             <Link to="/carteiras">Carteiras</Link>
             <Link to="/presentes">Presentes</Link>
             <Link to="/monte-seu-look">Monte seu look</Link>
           </div>
-          <div>
+          <div className="footer-column">
             <h3>Estamos por perto</h3>
             <Link to="/nossa-loja">Nossa loja</Link>
             <a href={contactUrl} target="_blank" rel="noreferrer">
@@ -117,7 +119,7 @@ export function ShopShell({ children }: { children: ReactNode }) {
               <Instagram size={14} /> Instagram
             </a>
           </div>
-          <div>
+          <div className="footer-column">
             <h3>Informações</h3>
             <Link to="/privacidade">Privacidade</Link>
             <Link to="/trocas">Trocas e devoluções</Link>

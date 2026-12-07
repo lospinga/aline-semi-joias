@@ -1,10 +1,10 @@
 import { Link } from "@tanstack/react-router";
-import { Heart, ArrowUpRight, Search } from "lucide-react";
+import { Heart, ArrowUpRight, Search, ShoppingBag } from "lucide-react";
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { products, canPurchase, money, type Product } from "@/lib/catalog";
 import { useShop } from "./store";
-export function ProductCard({ product: p }: { product: Product }) {
+export function ProductCard({ product: p, showcase = false }: { product: Product; showcase?: boolean }) {
   const { favorites, toggleFavorite, add } = useShop();
   const saved = favorites.includes(p.id);
   return (
@@ -41,15 +41,20 @@ export function ProductCard({ product: p }: { product: Product }) {
           </Link>
         </Button>
         {canPurchase(p) && <Button onClick={() => add(p.id)}>Adicionar à sacola</Button>}
+        {showcase && !canPurchase(p) && (
+          <Button variant="outline" className="preview-purchase" disabled>
+            <ShoppingBag /> Disponível em breve
+          </Button>
+        )}
       </div>
     </article>
   );
 }
-export function ProductGrid({ items = products }: { items?: Product[] }) {
+export function ProductGrid({ items = products, showcase = false }: { items?: Product[]; showcase?: boolean }) {
   return items.length ? (
     <div className="product-grid">
       {items.map((p) => (
-        <ProductCard key={p.id} product={p} />
+        <ProductCard key={p.id} product={p} showcase={showcase} />
       ))}
     </div>
   ) : (

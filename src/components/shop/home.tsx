@@ -22,6 +22,9 @@ import { ProductGrid } from "./catalog";
 import { products } from "@/lib/catalog";
 export function Home() {
   const ref = useRef<HTMLVideoElement>(null);
+  const [category, setCategory] = useState("Todas");
+  const categories = ["Todas", "Brincos", "Colares", "Conjuntos", "Carteiras"];
+  const featuredProducts = products.filter((p) => category === "Todas" || p.category === category);
   const [paused, setPaused] = useState(true);
   const [muted, setMuted] = useState(true);
   useEffect(() => {
@@ -95,6 +98,26 @@ export function Home() {
           </Button>
         </div>
       </section>
+      <section className="collection-section home-shop" aria-labelledby="home-shop-title">
+        <div className="section-heading">
+          <div>
+            <span className="eyebrow">ALINE REIMER · COLEÇÃO</span>
+            <h2 id="home-shop-title">Semijoias e acessórios</h2>
+          </div>
+          <Link to="/semijoias" className="editorial-link">
+            Ver coleção <ArrowUpRight size={17} />
+          </Link>
+        </div>
+        <div className="home-shop-tabs" role="group" aria-label="Categorias de produtos">
+          {categories.map((c) => (
+            <Button key={c} variant={category === c ? "default" : "ghost"} aria-pressed={category === c} onClick={() => setCategory(c)}>
+              {c}
+            </Button>
+          ))}
+        </div>
+        <p className="home-shop-note">Prévia da coleção · preços e disponibilidade em breve.</p>
+        <ProductGrid items={featuredProducts} showcase />
+      </section>
       <InstagramGallery />
       <div className="values-strip">
         <span>
@@ -107,26 +130,6 @@ export function Home() {
           <Heart /> A beleza está nos detalhes
         </span>
       </div>
-      <section className="collection-section">
-        <div className="section-heading">
-          <div>
-            <span className="eyebrow">ESCOLHAS QUE ENCANTAM</span>
-            <h2>Encontre o seu brilho.</h2>
-          </div>
-          <Link to="/semijoias" className="editorial-link">
-            Explorar semijoias <ArrowUpRight size={17} />
-          </Link>
-        </div>
-        <div className="home-category-links">
-          {["Brincos", "Colares", "Conjuntos"].map((c) => (
-            <Link key={c} to="/semijoias">
-              {c}
-            </Link>
-          ))}
-          <Link to="/carteiras">Carteiras</Link>
-        </div>
-        <ProductGrid items={products} />
-      </section>
       <section className="christmas-section">
         <img
           src={christmas.url}

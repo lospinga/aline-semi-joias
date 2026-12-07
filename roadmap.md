@@ -11,3 +11,4 @@
 - [ ] Liberar edição administrativa persistente — aguarda configuração do Lovable Cloud e acesso administrativo.
 - [x] Corrigir vídeo para preencher toda a primeira tela, sem margens.
 - [x] Carrossel de apresentação com nove fotos da captura enviada, passagem automática, controles e deslize no celular; sem conexão ao Instagram.
+- [x] Retirar logo sobre o vídeo, alinhar rodapé e destacar seção de produtos com exemplos para apresentação.
