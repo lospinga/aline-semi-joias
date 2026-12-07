@@ -10,16 +10,25 @@ import colarComPulseiras from "@/assets/colecoes/colar-com-pulseiras.webp.asset.
 import composicaoCoral from "@/assets/colecoes/composicao-coral.webp.asset.json";
 import colarCoracao from "@/assets/colecoes/colar-coracao.webp.asset.json";
 import composicaoTurquesa from "@/assets/colecoes/composicao-turquesa.webp.asset.json";
+import semijoiasMarinhas from "@/assets/colecoes/semijoias-marinhas.webp.asset.json";
+import colaresConchas from "@/assets/colecoes/colares-conchas.webp.asset.json";
+import pulseirasContas from "@/assets/colecoes/pulseiras-contas.webp.asset.json";
+import pulseirasRiviera from "@/assets/colecoes/pulseiras-riviera.webp.asset.json";
+import brochesAquaticos from "@/assets/colecoes/broches-aquaticos.webp.asset.json";
+import clutchesColoridas from "@/assets/colecoes/clutches-coloridas.webp.asset.json";
+import clutchesFlores from "@/assets/colecoes/clutches-flores.webp.asset.json";
+import clutchesMostruario from "@/assets/colecoes/clutches-mostruario.webp.asset.json";
+import clutchesGeometricas from "@/assets/colecoes/clutches-geometricas.webp.asset.json";
+import clutchesPlissadas from "@/assets/colecoes/clutches-plissadas.webp.asset.json";
 import aneis from "@/assets/instagram/aneis.webp.asset.json";
-import carteiras from "@/assets/carteiras.jpg.asset.json";
 
 const categoryCards = [
   { name: "Brincos", image: colarCorrente, alt: "Colar e brincos em expositores claros" },
   { name: "Colares", image: colarCoracao, alt: "Colares em camadas com pingente de coração" },
   { name: "Conjuntos", image: conjuntoClaro, alt: "Composição de semijoias em expositor claro" },
-  { name: "Pulseiras", image: colarComPulseiras, alt: "Colar e pulseiras em expositores claros" },
+  { name: "Pulseiras", image: pulseirasContas, alt: "Pulseiras de contas coloridas em expositor de veludo" },
   { name: "Anéis", image: aneis, alt: "Detalhes de anéis da galeria Aline Reimer" },
-  { name: "Carteiras", image: carteiras, alt: "Carteiras em diferentes cores" },
+  { name: "Carteiras", image: clutchesColoridas, alt: "Carteiras de festa em cores vibrantes" },
 ];
 
 const collectionPhotos = [
@@ -82,6 +91,66 @@ const collectionPhotos = [
     alt: "Composição de colares turquesa, pulseiras e brincos",
     category: "Conjuntos",
     categories: ["Conjuntos", "Colares", "Pulseiras", "Brincos"],
+  },
+  {
+    image: semijoiasMarinhas,
+    alt: "Colares, pulseiras de contas e brincos com temática do mar em expositores",
+    category: "Conjuntos",
+    categories: ["Conjuntos", "Colares", "Brincos", "Pulseiras"],
+  },
+  {
+    image: colaresConchas,
+    alt: "Colares de miçangas e brincos de concha em busto branco",
+    category: "Colares",
+    categories: ["Colares", "Brincos"],
+  },
+  {
+    image: pulseirasContas,
+    alt: "Pulseiras de contas coloridas com pingentes dourados em expositor de veludo",
+    category: "Pulseiras",
+    categories: ["Pulseiras"],
+  },
+  {
+    image: pulseirasRiviera,
+    alt: "Pulseiras cravejadas com pedras coloridas em expositor de veludo",
+    category: "Pulseiras",
+    categories: ["Pulseiras"],
+  },
+  {
+    image: brochesAquaticos,
+    alt: "Broches cravejados com motivos do mar sobre bandeja de mármore",
+    category: "Broches",
+    categories: ["Broches"],
+  },
+  {
+    image: clutchesColoridas,
+    alt: "Carteiras de festa em cores vibrantes sobre pedestal",
+    category: "Carteiras",
+    categories: ["Carteiras"],
+  },
+  {
+    image: clutchesFlores,
+    alt: "Carteiras de festa revestidas de flores em relevo sobre base de mármore",
+    category: "Carteiras",
+    categories: ["Carteiras"],
+  },
+  {
+    image: clutchesMostruario,
+    alt: "Coleção de carteiras de festa em várias cores e texturas",
+    category: "Carteiras",
+    categories: ["Carteiras"],
+  },
+  {
+    image: clutchesGeometricas,
+    alt: "Carteiras rígidas com acabamento acetinado e fechos dourados",
+    category: "Carteiras",
+    categories: ["Carteiras"],
+  },
+  {
+    image: clutchesPlissadas,
+    alt: "Carteiras estruturadas em cores variadas sobre base redonda",
+    category: "Carteiras",
+    categories: ["Carteiras"],
   },
 ];
 
@@ -160,25 +229,42 @@ export function CollectionLookbook({
         </div>
       </div>
       <div className="collection-lookbook-grid">
-        {photos.map((photo) => (
-          <Link
-            className="collection-lookbook-card"
-            to="/semijoias"
-            search={{ categoria: photo.category }}
-            key={photo.image.asset_id}
-            aria-label={`${photo.alt} — ver ${photo.category}`}
-          >
-            <img
-              src={photo.image.url}
-              alt={photo.alt}
-              loading="lazy"
-              decoding="async"
-              width="941"
-              height="1672"
-            />
-            <span>{photo.category}</span>
-          </Link>
-        ))}
+        {photos.map((photo) => {
+          const label = `${photo.alt} — ver ${photo.category}`;
+          const content = (
+            <>
+              <img
+                src={photo.image.url}
+                alt={photo.alt}
+                loading="lazy"
+                decoding="async"
+                width="941"
+                height="1672"
+              />
+              <span>{photo.category}</span>
+            </>
+          );
+          return photo.category === "Carteiras" ? (
+            <Link
+              className="collection-lookbook-card"
+              to="/carteiras"
+              key={photo.image.asset_id}
+              aria-label={label}
+            >
+              {content}
+            </Link>
+          ) : (
+            <Link
+              className="collection-lookbook-card"
+              to="/semijoias"
+              search={{ categoria: photo.category }}
+              key={photo.image.asset_id}
+              aria-label={label}
+            >
+              {content}
+            </Link>
+          );
+        })}
       </div>
     </section>
   );

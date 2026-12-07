@@ -97,6 +97,7 @@ export function CatalogPage({
           "Conjuntos",
           "Pulseiras",
           "Anéis",
+          "Broches",
           ...products.filter((p) => p.category !== "Carteiras").map((p) => p.category),
         ]),
       ];
@@ -136,7 +137,9 @@ export function CatalogPage({
           </select>
         </div>
       </div>
-      {!wallets && !search && !favorites && <CollectionLookbook category={category} embedded />}
+      {!search && !favorites && (
+        <CollectionLookbook category={wallets ? "Carteiras" : category} embedded />
+      )}
       <ProductGrid items={items} />
     </section>
   );
