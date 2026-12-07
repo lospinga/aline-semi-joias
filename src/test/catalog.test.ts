@@ -9,6 +9,8 @@ const confirmed: Product = {
   stock: 3,
   code: "AR01",
   demo: false,
+  label: "Teste",
+  samplePrice: 1,
 };
 describe("Official catalog safeguards", () => {
   it("blocks every provisional video preview from ordering", () => {
