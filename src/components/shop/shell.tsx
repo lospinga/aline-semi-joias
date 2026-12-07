@@ -1,4 +1,4 @@
-import { Link } from "@tanstack/react-router";
+import { Link, useLocation } from "@tanstack/react-router";
 import { useState, type ReactNode } from "react";
 import {
   Search,
@@ -16,9 +16,11 @@ import { contactUrl } from "@/lib/catalog";
 import { useShop } from "./store";
 export function ShopShell({ children }: { children: ReactNode }) {
   const [menu, setMenu] = useState(false);
+  const location = useLocation();
+  const home = location.pathname === "/";
   const { bag, favorites } = useShop();
   return (
-    <>
+    <div className={home ? "storefront storefront-home" : "storefront"}>
       <div className="announcement">
         Pequenos detalhes. Grandes sentimentos.{" "}
         <a href="https://www.instagram.com/semijoiasalinereimer/" target="_blank" rel="noreferrer">
@@ -133,6 +135,6 @@ export function ShopShell({ children }: { children: ReactNode }) {
           <MessageCircle />
         </a>
       </Button>
-    </>
+    </div>
   );
 }
