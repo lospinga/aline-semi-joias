@@ -1719,3 +1719,7 @@ select:focus-visible {
 .product-info-simple h3{font-size:1.25rem}
 .product-info-simple p{color:#652C40;font-weight:500}
 .christmas-section img{object-fit:cover;object-position:center}
+.gift-guide textarea{width:100%;border:1px solid #e4d6d0;border-radius:.5rem;padding:.7rem;font:inherit;background:#fff}
+.gift-pick{display:grid;grid-template-columns:84px minmax(0,1fr);gap:1rem;text-align:left;margin-top:1rem}
+.gift-pick img{width:84px;height:84px;object-fit:cover;border-radius:.5rem}
+.gift-pick h3{font-size:1.1rem;margin:0}.gift-pick a{color:#652C40;text-decoration:underline}

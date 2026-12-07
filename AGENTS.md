@@ -37,3 +37,4 @@ use the editor.
 - Reference uploaded media through asset pointers; only the main page loads the optimized video, while collection imagery uses real extracted frames to avoid duplicate heavy video loads.
 
 - Keep the manually supplied Instagram gallery separate from catalog data and use Embla for swipe, loop and navigation; auto-advance only while visible, unfocused and motion is permitted, without implying a live Instagram connection.
+- Gift advisor AI runs only in `src/lib/gift-advisor.functions.ts` (server), recommending strictly from catalog IDs via a strict JSON schema; keeps prompts server-side and prevents invented products.

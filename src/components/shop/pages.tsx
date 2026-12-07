@@ -1,3 +1,5 @@
+import { useServerFn } from "@tanstack/react-start";
+import { recommendGifts, type GiftAdvice } from "@/lib/gift-advisor.functions";
 import { Link } from "@tanstack/react-router";
 import { useState } from "react";
 import {
@@ -14,6 +16,7 @@ import {
   Clock,
   LockKeyhole,
   X,
+  Sparkles,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { products, canPurchase, contactUrl, money, bagTotal, orderMessage } from "@/lib/catalog";
@@ -257,63 +260,7 @@ export function GiftsPage({ look = false }: { look?: boolean }) {
         <div className="gift-guide">
           <Gift size={30} />
           <h2>Encontre o presente ideal</h2>
-          <form
-            onSubmit={(e) => {
-              e.preventDefault();
-              setResult(true);
-            }}
-          >
-            <label>
-              Qual é a ocasião?
-              <select required value={occasion} onChange={(e) => setOccasion(e.target.value)}>
-                <option value="">Escolher ocasião</option>
-                <option>Natal</option>
-                <option>Aniversário</option>
-                <option>Um carinho especial</option>
-              </select>
-            </label>
-            <label>
-              Qual estilo combina com ela?
-              <select required value={style} onChange={(e) => setStyle(e.target.value)}>
-                <option value="">Escolher estilo</option>
-                <option>Delicado</option>
-                <option>Clássico</option>
-                <option>Marcante</option>
-              </select>
-            </label>
-            <label>
-              Qual é seu orçamento?
-              <input
-                required
-                type="number"
-                min="1"
-                placeholder="Valor em R$"
-                value={budget}
-                onChange={(e) => setBudget(e.target.value)}
-              />
-            </label>
-            <Button size="lg" type="submit">
-              Encontrar meu presente <ArrowRight />
-            </Button>
-          </form>
-          {result && (
-            <div className="gift-result">
-              <h3>Vamos escolher com carinho?</h3>
-              <p>
-                As recomendações aguardam o catálogo oficial com preços e disponibilidade. Nossa
-                equipe pode ajudar você.
-              </p>
-              <Button variant="outline" asChild>
-                <a
-                  href={`${contactUrl}?text=${encodeURIComponent(`Olá! Busco um presente para ${occasion}, estilo ${style}, com orçamento de ${money(Number(budget))}. Podem me ajudar?`)}`}
-                  target="_blank"
-                  rel="noreferrer"
-                >
-                  Conversar com a loja <MessageCircle />
-                </a>
-              </Button>
-            </div>
-          )}
+          <GiftAdvisor />
         </div>
       )}
       <div className="section-heading">
@@ -464,5 +411,80 @@ export function AdminPage() {
         demonstração.
       </p>
     </section>
+  );
+}
+
+function GiftAdvisor() {
+  const [occasion, setOccasion] = useState("");
+  const [budget, setBudget] = useState("");
+  const [preferences, setPreferences] = useState("");
+  const [loading, setLoading] = useState(false);
+  const [advice, setAdvice] = useState<GiftAdvice | null>(null);
+  const ask = useServerFn(recommendGifts);
+  return (
+    <>
+      <form
+        onSubmit={async (e) => {
+          e.preventDefault();
+          setLoading(true);
+          setAdvice(null);
+          try {
+            setAdvice(await ask({ data: { occasion, budget: Number(budget), preferences } }));
+          } catch {
+            setAdvice({ intro: "", picks: [], error: "Não foi possível gerar sugestões agora." });
+          } finally {
+            setLoading(false);
+          }
+        }}
+      >
+        <label>
+          Qual é a ocasião?
+          <select required value={occasion} onChange={(e) => setOccasion(e.target.value)}>
+            <option value="">Escolher ocasião</option>
+            <option>Natal</option>
+            <option>Aniversário</option>
+            <option>Dia das Mães</option>
+            <option>Namoro ou casamento</option>
+            <option>Um carinho especial</option>
+          </select>
+        </label>
+        <label>
+          Qual é seu orçamento?
+          <input required type="number" min="1" placeholder="Valor em R$" value={budget} onChange={(e) => setBudget(e.target.value)} />
+        </label>
+        <label>
+          Como é quem vai receber?
+          <textarea
+            maxLength={600}
+            rows={3}
+            placeholder="Ex.: estilo delicado, gosta de dourado, usa brincos pequenos"
+            value={preferences}
+            onChange={(e) => setPreferences(e.target.value)}
+          />
+        </label>
+        <Button size="lg" type="submit" disabled={loading}>
+          {loading ? "Escolhendo com carinho..." : "Receber sugestões"} <Sparkles />
+        </Button>
+      </form>
+      {advice && (
+        <div className="gift-result" aria-live="polite">
+          {advice.error ? <p>{advice.error}</p> : <p>{advice.intro}</p>}
+          {advice.picks.map((pick) => {
+            const p = products.find((x) => x.id === pick.id);
+            return p ? (
+              <div key={p.id} className="gift-pick">
+                <img src={p.image} alt={p.label} />
+                <div>
+                  <h3>{p.label} · {money(p.samplePrice)}</h3>
+                  <p>{pick.reason}</p>
+                  <Link to="/produto/$id" params={{ id: p.id }}>Ver peça</Link>
+                </div>
+              </div>
+            ) : null;
+          })}
+          <small>Sugestões geradas por IA · valores de exemplo.</small>
+        </div>
+      )}
+    </>
   );
 }
