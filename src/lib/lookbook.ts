@@ -51,7 +51,7 @@ const looks: Look[] = [
 
 export type LookProduct = Product & { alt: string; categories: string[] };
 
-/** Photo pieces ready to request: no price shown, value confirmed on WhatsApp. */
+/** Temporary presentation prices; replace with official inventory before real sales. */
 export const lookbookProducts: LookProduct[] = looks.map((l, i) => {
   const n = String(i + 1).padStart(2, "0");
   return {
@@ -62,11 +62,11 @@ export const lookbookProducts: LookProduct[] = looks.map((l, i) => {
     categories: l.categories,
     alt: l.alt,
     image: l.image.url,
-    price: null,
-    samplePrice: 0,
+    price: 500,
+    samplePrice: 500,
     stock: 10,
     code: `AR-${n}`,
     demo: false,
-    consult: true,
+    consult: false,
   };
 });

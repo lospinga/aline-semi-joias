@@ -39,4 +39,5 @@ use the editor.
 
 - Keep the manually supplied Instagram gallery separate from catalog data and use Embla for swipe, loop and navigation; auto-advance only while visible, unfocused and motion is permitted, without implying a live Instagram connection.
 - Gift advisor AI runs only in `src/lib/gift-advisor.functions.ts` (server), recommending strictly from catalog IDs via a strict JSON schema; keeps prompts server-side and prevents invented products.
-- Photo pieces live in `src/lib/lookbook.ts` as `consult` products (code, stock, no price): they join the shop catalog, can be bagged, add nothing to the subtotal and go to WhatsApp as "valor a consultar"; one shared rule in `canPurchase`.
+- Photo pieces live in `src/lib/lookbook.ts` and join visible Cloud rows in the shop; temporary presentation prices are applied in both sources so labels, bag totals and WhatsApp agree until official pricing replaces them.
+- Product image inspection uses a dialog with react-zoom-pan-pinch for bounded, cursor-anchored zoom and touch panning; keep preview cropping separate so the full original remains inspectable.

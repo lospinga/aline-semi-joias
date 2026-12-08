@@ -1,5 +1,7 @@
 # Loja Aline Reimer
 
+- [x] Alinhar Como chegar e Avalie à lupa, aplicar R$ 500 provisórios às peças e adicionar destaque e zoom interativo nas fotos.
+
 - [x] Visual premium, logo original e vídeo otimizado com controles.
 - [x] Catálogo, detalhes, busca, favoritos e guia de presentes.
 - [x] Sacola local e proteção de pedidos sem preço/estoque.

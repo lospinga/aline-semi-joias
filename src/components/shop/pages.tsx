@@ -22,11 +22,11 @@ import { canPurchase, contactUrl, money, priceLabel, bagTotal, orderMessage } fr
 import shopImage from "@/assets/loja.jpg.asset.json";
 import { useShop, useProducts } from "./store";
 import { ProductGrid } from "./catalog";
+import { ProductImageZoom } from "./product-image-zoom";
 export function ProductPage({ id }: { id: string }) {
   const products = useProducts();
   const p = products.find((p) => p.id === id);
   const shop = useShop();
-  const [zoom, setZoom] = useState(false);
   if (!p)
     return (
       <section className="page-container empty-state">
@@ -44,14 +44,7 @@ export function ProductPage({ id }: { id: string }) {
         {p.label}
       </div>
       <div className="product-detail">
-        <Button
-          variant="ghost"
-          className="detail-photo"
-          onClick={() => setZoom(true)}
-          aria-label="Ampliar imagem"
-        >
-          <img src={p.image} alt={p.name} />
-        </Button>
+        <ProductImageZoom image={p.image} name={p.name} />
         <div className="detail-copy">
           <span className="eyebrow">{p.category}</span>
           <h1>{p.label}</h1>
@@ -73,25 +66,6 @@ export function ProductPage({ id }: { id: string }) {
         <h2>Outras descobertas</h2>
       </div>
       <ProductGrid items={products.filter((x) => x.id !== id)} />
-      {zoom && (
-        <div
-          className="zoom-overlay"
-          role="dialog"
-          aria-modal="true"
-          aria-label="Imagem ampliada"
-          onClick={() => setZoom(false)}
-        >
-          <Button
-            variant="secondary"
-            size="icon"
-            aria-label="Fechar imagem"
-            onClick={() => setZoom(false)}
-          >
-            <X />
-          </Button>
-          <img src={p.image} alt={p.name} />
-        </div>
-      )}
     </section>
   );
 }

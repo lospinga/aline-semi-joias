@@ -1,6 +1,8 @@
 import { Link } from "@tanstack/react-router";
 import { ArrowUpRight, Check, Plus } from "lucide-react";
 import { useState } from "react";
+import { Button } from "@/components/ui/button";
+import { priceLabel } from "@/lib/catalog";
 import { lookbookProducts } from "@/lib/lookbook";
 import { useShop } from "./store";
 
@@ -19,9 +21,9 @@ export function CollectionLookbook() {
       </div>
       <div className="lookbook-tabs" role="group" aria-label="Filtrar peças">
         {lookTabs.map((c) => (
-          <button key={c} type="button" aria-pressed={tab === c} onClick={() => setTab(c)}>
+          <Button variant="ghost" key={c} type="button" aria-pressed={tab === c} onClick={() => setTab(c)}>
             {c}
-          </button>
+          </Button>
         ))}
       </div>
       <ul className="lookbook-rail">
@@ -45,7 +47,9 @@ export function CollectionLookbook() {
                     height="1672"
                   />
                 </Link>
-                <button
+                <Button
+                  variant="secondary"
+                  size="icon"
                   type="button"
                   className="look-add"
                   data-added={inBag || undefined}
@@ -53,11 +57,12 @@ export function CollectionLookbook() {
                   onClick={() => add(p.id)}
                 >
                   {inBag ? <Check aria-hidden="true" /> : <Plus aria-hidden="true" />}
-                </button>
+                </Button>
               </div>
               <div className="look-caption">
                 <span>{p.code?.replace("AR-", "N° ")}</span>
                 <h3>{p.label}</h3>
+                <p className="look-price">{priceLabel(p)}</p>
               </div>
             </li>
           );

@@ -1,5 +1,6 @@
 import { describe, it, expect } from "vitest";
 import { canPurchase, products, bagTotal, orderMessage, phone, type Product } from "@/lib/catalog";
+import { lookbookProducts } from "@/lib/lookbook";
 const confirmed: Product = {
   id: "confirmed",
   name: "Test item",
@@ -13,6 +14,20 @@ const confirmed: Product = {
   samplePrice: 1,
 };
 describe("Catalog shopping rules", () => {
+  it("prices all 22 current photo products at a provisional 500 reais", () => {
+    expect(lookbookProducts).toHaveLength(22);
+    for (const p of lookbookProducts) {
+      expect(p.price).toBe(500);
+      expect(p.consult).toBe(false);
+      expect(canPurchase(p)).toBe(true);
+    }
+  });
+  it("totals provisional photo prices in the bag and WhatsApp", () => {
+    const bag = [{ id: "look-01", quantity: 2 }, { id: "look-22", quantity: 1 }];
+    expect(bagTotal(bag, lookbookProducts)).toBe(1500);
+    expect(orderMessage(bag, lookbookProducts)).toContain("Subtotal: R$ 1.500,00");
+    expect(orderMessage(bag, lookbookProducts)).not.toContain("valor a consultar");
+  });
   it("enables the four demonstration products requested by the owner", () => {
     expect(products).toHaveLength(4);
     expect(products.every(canPurchase)).toBe(true);

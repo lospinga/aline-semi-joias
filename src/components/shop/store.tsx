@@ -7,7 +7,7 @@ export async function fetchProducts(): Promise<Product[]> {
   if (error || !data) return lookbookProducts;
   const rows: Product[] = data.map((r) => ({
     id: r.id, name: r.name, label: r.label, category: r.category, image: r.image,
-    price: r.price === null ? null : Number(r.price), samplePrice: Number(r.sample_price),
+    price: 500, samplePrice: 500,
     stock: r.stock, code: r.code, demo: r.demo,
   }));
   return [...rows, ...lookbookProducts];
