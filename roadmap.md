@@ -26,3 +26,4 @@
 - [x] Levar localização e Google para a linha da logo no celular, com a logo encostada à esquerda.
 - [x] Adicionar as dez imagens enviadas em cartões de categoria e galeria de inspirações, com filtros na coleção e deslize no celular.
 - [x] Adicionar as dez novas fotos enviadas (carteiras, pulseiras, broches e peças do mar) à galeria, aos cartões de categoria e à página de carteiras.
+- [x] Mostrar "Como chegar" e "Avalie" com seus ícones no cabeçalho, retirar o menu redondo abaixo do vídeo e a palavra "Coleção", e pôr o título do Instagram na mesma linha do @.

@@ -62,9 +62,9 @@ export function ShopShell({ children }: { children: ReactNode }) {
           <div className="header-tools">
             <div className="header-visit" aria-label="Localização e avaliações">
               <details className="location-menu">
-                <summary className="location-summary" aria-label="Localização">
+                <summary className="location-summary" aria-label="Como chegar">
                   <MapPin />
-                  <span className="location-label">Localização</span>
+                  <span className="location-label">Como chegar</span>
                   <ChevronDown />
                 </summary>
                 <div className="location-options">
@@ -83,10 +83,10 @@ export function ShopShell({ children }: { children: ReactNode }) {
                   target="_blank"
                   rel="noreferrer"
                   title="Encontrar a loja e suas avaliações no Google"
-                  aria-label="Avaliações no Google"
+                  aria-label="Avalie no Google"
                 >
                   <GoogleLogo />
-                  <span className="visit-label">Avaliações no Google</span>
+                  <span className="visit-label">Avalie</span>
                 </a>
               </Button>
             </div>

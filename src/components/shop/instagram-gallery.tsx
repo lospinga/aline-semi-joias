@@ -77,41 +77,43 @@ export function InstagramGallery() {
       }}
     >
       <div className="instagram-gallery-heading">
-        <div>
+        <div className="instagram-gallery-top">
           <span className="eyebrow">
             <Instagram size={14} /> NOSSO UNIVERSO, DE PERTO
           </span>
+          <div className="instagram-gallery-controls">
+            <Button
+              variant="outline"
+              size="icon"
+              aria-label="Fotos anteriores"
+              onClick={() => api?.scrollPrev()}
+            >
+              <ArrowLeft />
+            </Button>
+            <Button
+              variant="outline"
+              size="icon"
+              aria-label={paused ? "Retomar passagem das fotos" : "Pausar passagem das fotos"}
+              aria-pressed={paused}
+              onClick={() => setPaused(!paused)}
+            >
+              {paused ? <Play /> : <Pause />}
+            </Button>
+            <Button
+              variant="outline"
+              size="icon"
+              aria-label="Próximas fotos"
+              onClick={() => api?.scrollNext()}
+            >
+              <ArrowRight />
+            </Button>
+          </div>
+        </div>
+        <div className="instagram-gallery-line">
           <h2>Detalhes que inspiram.</h2>
           <a href={profile} target="_blank" rel="noreferrer" className="editorial-link">
             @semijoiasalinereimer <ArrowUpRight size={16} />
           </a>
-        </div>
-        <div className="instagram-gallery-controls">
-          <Button
-            variant="outline"
-            size="icon"
-            aria-label="Fotos anteriores"
-            onClick={() => api?.scrollPrev()}
-          >
-            <ArrowLeft />
-          </Button>
-          <Button
-            variant="outline"
-            size="icon"
-            aria-label={paused ? "Retomar passagem das fotos" : "Pausar passagem das fotos"}
-            aria-pressed={paused}
-            onClick={() => setPaused(!paused)}
-          >
-            {paused ? <Play /> : <Pause />}
-          </Button>
-          <Button
-            variant="outline"
-            size="icon"
-            aria-label="Próximas fotos"
-            onClick={() => api?.scrollNext()}
-          >
-            <ArrowRight />
-          </Button>
         </div>
       </div>
       <div className="instagram-gallery-viewport" ref={viewport}>

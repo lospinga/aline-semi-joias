@@ -32,7 +32,7 @@ export function ProductPage({ id }: { id: string }) {
       <section className="page-container empty-state">
         <h1>Peça não encontrada</h1>
         <Button asChild>
-          <Link to="/semijoias">Voltar à coleção</Link>
+          <Link to="/semijoias">Voltar às peças</Link>
         </Button>
       </section>
     );
@@ -112,7 +112,7 @@ export function BagPage() {
           <p>Sua sacola está vazia.</p>
           <Button size="lg" asChild>
             <Link to="/semijoias">
-              Explorar coleção <ArrowRight />
+              Explorar peças <ArrowRight />
             </Link>
           </Button>
         </div>

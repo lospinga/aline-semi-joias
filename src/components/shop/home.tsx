@@ -17,7 +17,7 @@ import christmas from "@/assets/instagram/presente.webp.asset.json";
 import wallet from "@/assets/carteiras.jpg.asset.json";
 import shop from "@/assets/loja.jpg.asset.json";
 import { InstagramGallery } from "./instagram-gallery";
-import { CollectionCategories, CollectionLookbook } from "./collections";
+import { CollectionLookbook } from "./collections";
 export function Home() {
   const ref = useRef<HTMLVideoElement>(null);
   const [paused, setPaused] = useState(true);
@@ -86,7 +86,6 @@ export function Home() {
           </Button>
         </div>
       </section>
-      <CollectionCategories />
       <CollectionLookbook />
       <InstagramGallery />
       <div className="values-strip">

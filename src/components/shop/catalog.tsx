@@ -130,7 +130,7 @@ export function CatalogPage({
             />
           </label>
           <select aria-label="Ordenar peças" value={sort} onChange={(e) => setSort(e.target.value)}>
-            <option value="collection">Coleção</option>
+            <option value="collection">Destaques</option>
             <option value="name">Nome: A–Z</option>
             <option value="price">Menor preço</option>
           </select>

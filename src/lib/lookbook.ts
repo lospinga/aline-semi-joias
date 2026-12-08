@@ -35,7 +35,7 @@ const looks: Look[] = [
   { image: composicaoCoral, label: "Composição Coral", alt: "Composição de colares em tons coral, pulseiras e brincos", category: "Conjuntos", categories: ["Conjuntos", "Colares", "Pulseiras", "Brincos"] },
   { image: colarCoracao, label: "Colar Coração", alt: "Colares em camadas com pingente de coração e brincos", category: "Colares", categories: ["Colares", "Brincos"] },
   { image: composicaoTurquesa, label: "Composição Turquesa", alt: "Composição de colares turquesa, pulseiras e brincos", category: "Conjuntos", categories: ["Conjuntos", "Colares", "Pulseiras", "Brincos"] },
-  { image: semijoiasMarinhas, label: "Coleção Marinha", alt: "Colares, pulseiras de contas e brincos com temática do mar", category: "Conjuntos", categories: ["Conjuntos", "Colares", "Brincos", "Pulseiras"] },
+  { image: semijoiasMarinhas, label: "Marinha", alt: "Colares, pulseiras de contas e brincos com temática do mar", category: "Conjuntos", categories: ["Conjuntos", "Colares", "Brincos", "Pulseiras"] },
   { image: colaresConchas, label: "Colares Conchas", alt: "Colares de miçangas e brincos de concha em busto branco", category: "Colares", categories: ["Colares", "Brincos"] },
   { image: pulseirasContas, label: "Pulseiras Contas", alt: "Pulseiras de contas coloridas com pingentes dourados", category: "Pulseiras", categories: ["Pulseiras"] },
   { image: pulseirasRiviera, label: "Pulseiras Riviera", alt: "Pulseiras cravejadas com pedras coloridas", category: "Pulseiras", categories: ["Pulseiras"] },

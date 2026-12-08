@@ -1703,60 +1703,13 @@ select:focus-visible {
   }
 }
 
-/* Categorias: anéis dourados compactos, estilo "stories" */
-.collection-categories {
-  padding-top: 26px;
-  padding-bottom: 8px;
-}
-.collection-category-grid {
-  display: flex;
-  justify-content: center;
-  gap: 22px;
-  overflow-x: auto;
-  scrollbar-width: none;
-}
-.collection-category-grid::-webkit-scrollbar {
-  display: none;
-}
-.collection-category-card {
-  flex: 0 0 auto;
-  width: 92px;
-  color: var(--primary);
-  text-align: center;
-}
-.collection-category-photo {
-  display: block;
-  aspect-ratio: 1;
-  padding: 3px;
-  border-radius: 50%;
-  background: conic-gradient(from 210deg, var(--gold), var(--rose), var(--gold), color-mix(in oklab, var(--gold) 40%, white), var(--gold));
-  box-shadow: var(--product-photo-shadow);
-}
-.collection-category-photo img {
-  width: 100%;
-  height: 100%;
-  border: 3px solid var(--background);
-  border-radius: 50%;
-  object-fit: cover;
-  transition: transform 500ms ease;
-}
-.collection-category-name {
-  display: block;
-  margin-top: 8px;
-  font-size: 11px;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-}
-.collection-category-card:focus-visible {
-  outline-offset: 4px;
-}
-
-/* Coleção: molduras em arco com fio dourado e botão + */
+/* Molduras em arco com fio dourado e botão + */
 .lookbook {
   padding-top: 40px;
 }
 .lookbook .section-heading {
   align-items: baseline;
+  justify-content: flex-end;
   margin-bottom: 14px;
 }
 .lookbook-tabs {
@@ -1873,7 +1826,6 @@ select:focus-visible {
   line-height: 1.15;
 }
 @media (hover: hover) {
-  .collection-category-card:hover img,
   .look-card:hover .look-frame img {
     transform: scale(1.06);
   }
@@ -1883,21 +1835,6 @@ select:focus-visible {
   }
 }
 @media (max-width: 640px) {
-  .collection-categories {
-    padding-top: 18px;
-  }
-  .collection-category-grid {
-    justify-content: flex-start;
-    gap: 14px;
-    margin-right: -20px;
-    padding-right: 20px;
-  }
-  .collection-category-card {
-    width: 66px;
-  }
-  .collection-category-name {
-    font-size: 9px;
-  }
   .lookbook {
     padding-top: 26px;
   }
@@ -1917,7 +1854,6 @@ select:focus-visible {
   }
 }
 @media (prefers-reduced-motion: reduce) {
-  .collection-category-photo img,
   .look-frame img,
   .look-add {
     transition: none;
@@ -1934,17 +1870,27 @@ select:focus-visible {
   margin: 0 auto 28px;
   padding: 0 24px;
   display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 14px;
+}
+.instagram-gallery-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
   gap: 20px;
-  align-items: end;
 }
 .instagram-gallery-heading .eyebrow {
   display: flex;
   align-items: center;
   gap: 9px;
 }
+.instagram-gallery-line {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 8px 22px;
+}
 .instagram-gallery-heading h2 {
-  margin: 14px 0 15px;
+  margin: 0;
   font-size: 45px;
 }
 .instagram-gallery-controls {
@@ -2016,7 +1962,10 @@ select:focus-visible {
     gap: 10px;
   }
   .instagram-gallery-heading h2 {
-    font-size: 34px;
+    font-size: 20px;
+  }
+  .instagram-gallery-line {
+    gap: 4px 12px;
   }
   .instagram-gallery-heading .eyebrow {
     font-size: 7px;
@@ -2233,11 +2182,11 @@ select:focus-visible {
     display: contents;
   }
   .header-visit {
-    order: 2;
+    order: 3;
     flex: 0 0 auto;
     justify-content: flex-start;
-    gap: 2px;
-    padding: 0;
+    gap: 3px;
+    padding: 0 10px 0 0;
     border-top: 0;
   }
   .header-visit-divider {
@@ -2245,23 +2194,30 @@ select:focus-visible {
   }
   .location-label,
   .visit-label {
-    display: none;
+    font-size: 9px;
+    letter-spacing: 0.01em;
+    white-space: nowrap;
   }
   .location-summary {
-    width: 30px;
-    min-height: 30px;
-    padding: 0;
-    justify-content: center;
+    width: auto;
+    min-height: 28px;
+    padding: 0 3px;
+    gap: 3px;
+    justify-content: flex-start;
+  }
+  .location-summary svg:last-child {
+    display: none;
   }
   .header-visit > :is(button, a) {
-    min-height: 30px;
-    height: 30px;
-    width: 30px;
-    padding: 0;
-    justify-content: center;
+    min-height: 28px;
+    height: 28px;
+    width: auto;
+    padding: 0 3px;
+    gap: 3px;
+    justify-content: flex-start;
   }
   .header-actions {
-    order: 3;
+    order: 2;
     margin-left: auto;
     gap: 0;
   }
@@ -2279,13 +2235,15 @@ select:focus-visible {
     width: 28px;
   }
   .category-nav {
-    order: 5;
-    flex: 0 0 100%;
+    order: 4;
+    flex: 1 1 0px;
+    min-width: 0;
     display: flex;
     flex-wrap: nowrap;
     justify-content: flex-start;
     gap: 18px;
     padding: 0 0 6px;
+    border-top: 0;
     overflow-x: auto;
     scrollbar-width: none;
   }
@@ -2304,7 +2262,7 @@ select:focus-visible {
     top: calc(100% + 3px);
   }
   .mobile-nav {
-    order: 6;
+    order: 5;
     flex: 0 0 100%;
   }
 }
@@ -2321,13 +2279,17 @@ select:focus-visible {
   }
   .brand img,
   .storefront-home .brand img {
-    width: 180px;
-    height: 76px;
+    width: 200px;
+    height: 82px;
     object-fit: contain;
     object-position: left center;
   }
   .header-visit > :is(button, a),
-  .location-summary,
+  .location-summary {
+    width: auto;
+    height: 28px;
+    min-height: 28px;
+  }
   .header-actions a {
     width: 28px;
     height: 28px;
@@ -2341,7 +2303,17 @@ select:focus-visible {
 @media (max-width: 370px) {
   .brand img,
   .storefront-home .brand img {
-    width: 164px;
-    height: 70px;
+    width: 176px;
+    height: 72px;
+  }
+  .location-label,
+  .visit-label {
+    font-size: 8px;
+  }
+  .instagram-gallery-heading h2 {
+    font-size: 19px;
+  }
+  .instagram-gallery-line {
+    gap: 4px 8px;
   }
 }
