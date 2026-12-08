@@ -42,6 +42,9 @@
   --product-photo-shadow-active: 0 14px 32px color-mix(in oklab, var(--primary) 18%, transparent);
   --header-surface: color-mix(in oklab, var(--background) 93%, transparent);
   --favorite-shadow: 0 5px 10px -2px color-mix(in oklab, var(--primary) 20%, transparent);
+  --visit-film-overlay: color-mix(in oklab, var(--primary) 82%, transparent);
+  --visit-film-overlay-soft: color-mix(in oklab, var(--primary) 34%, transparent);
+  --visit-film-text-shadow: 0 2px 16px color-mix(in oklab, var(--foreground) 48%, transparent);
   --google-blue: #4285f4;
   --google-green: #34a853;
   --google-yellow: #fbbc05;
@@ -2369,40 +2372,69 @@ select:focus-visible {
   margin: auto;
   padding: 26px 60px 92px;
 }
-.visit-film-media {
-  display: block;
-  width: 100%;
-  aspect-ratio: 1280 / 674;
-  object-fit: cover;
+.visit-film-stage {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  aspect-ratio: 1600 / 844;
   background: var(--secondary);
   box-shadow: var(--shadow);
 }
+.visit-film-media {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+.visit-film-shade {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(
+    to top,
+    var(--visit-film-overlay) 0%,
+    var(--visit-film-overlay-soft) 42%,
+    transparent 72%
+  );
+}
 .visit-film-copy {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  padding: 32px 28px 30px;
   text-align: center;
-  padding-top: 32px;
+  color: var(--primary-foreground);
 }
 .visit-film-copy .eyebrow {
   display: flex;
   align-items: center;
   justify-content: center;
   gap: 8px;
+  margin-bottom: 10px;
+  color: inherit;
+  text-shadow: var(--visit-film-text-shadow);
 }
 .visit-film-address {
+  width: 100%;
   font-family: var(--font-display);
-  font-size: 21px;
-  line-height: 1.6;
+  font-size: clamp(16px, 1.65vw, 23px);
+  line-height: 1.25;
   letter-spacing: 0.012em;
-  color: var(--foreground);
-}
-.visit-film-address span {
-  display: block;
+  white-space: nowrap;
+  color: inherit;
+  text-shadow: var(--visit-film-text-shadow);
 }
 .visit-film-links {
   display: flex;
   justify-content: center;
   flex-wrap: wrap;
   gap: 28px;
-  margin-top: 22px;
+  margin-top: 16px;
   font-size: 10px;
   letter-spacing: 0.14em;
   text-transform: uppercase;
@@ -2412,32 +2444,38 @@ select:focus-visible {
   align-items: center;
   gap: 8px;
   padding-bottom: 4px;
-  color: var(--muted-foreground);
+  color: inherit;
   border-bottom: 1px solid transparent;
-  transition: color 0.25s ease, border-color 0.25s ease;
+  opacity: 0.86;
+  text-shadow: var(--visit-film-text-shadow);
+  transition: opacity 0.25s ease, border-color 0.25s ease;
 }
 .visit-film-links a:hover {
-  color: var(--primary);
+  opacity: 1;
   border-color: var(--gold);
 }
 @media (max-width: 640px) {
   .visit-film {
-    padding: 6px 20px 66px;
+    padding: 6px 12px 66px;
   }
-  .visit-film-media {
-    aspect-ratio: 4 / 3;
+  .visit-film-stage {
+    aspect-ratio: 4 / 5;
   }
   .visit-film-copy {
-    padding-top: 22px;
+    padding: 24px 10px 22px;
+  }
+  .visit-film-copy .eyebrow {
+    margin-bottom: 8px;
+    font-size: 8px;
   }
   .visit-film-address {
-    font-size: 16px;
-    line-height: 1.5;
+    font-size: clamp(8px, 2.6vw, 11px);
+    letter-spacing: 0;
   }
   .visit-film-links {
-    gap: 16px;
-    margin-top: 16px;
-    font-size: 9px;
-    letter-spacing: 0.1em;
+    gap: 14px;
+    margin-top: 14px;
+    font-size: 8px;
+    letter-spacing: 0.08em;
   }
 }
