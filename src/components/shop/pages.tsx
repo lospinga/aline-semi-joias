@@ -22,6 +22,7 @@ import { canPurchase, contactUrl, money, priceLabel, bagTotal, orderMessage } fr
 import shopImage from "@/assets/loja.jpg.asset.json";
 import { useShop, useProducts } from "./store";
 import { ProductGrid } from "./catalog";
+import { storeAddressOneLine } from "@/lib/store-location";
 import { ProductImageZoom } from "./product-image-zoom";
 export function ProductPage({ id }: { id: string }) {
   const products = useProducts();
@@ -242,7 +243,7 @@ export function StorePage() {
           </p>
           <div className="store-info">
             <p>
-              <MapPin size={18} /> Endereço da loja a confirmar
+              <MapPin size={18} /> {storeAddressOneLine}
             </p>
             <p>
               <Clock size={18} /> Horários de atendimento a confirmar

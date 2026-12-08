@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { wazeUrl, googleMapsUrl } from "@/lib/store-location";
+import { storeAddressLines, storeAddressOneLine, wazeUrl, googleMapsUrl } from "@/lib/store-location";
 
 describe("store directions", () => {
   it("searches Google Maps using the supplied store name and address", () => {
@@ -11,5 +11,13 @@ describe("store directions", () => {
     expect(url.hostname).toBe("waze.com");
     expect(url.searchParams.get("q")).toBe("Rua 28 de setembro 1982B São Carlos Do Pinhal, Sao Paulo, Brazil");
     expect(url.searchParams.get("navigate")).toBe("yes");
+  });
+  it("shows the address supplied by the owner, with its CEP", () => {
+    expect(storeAddressLines).toEqual([
+      "Rua 28 de setembro, 1982B",
+      "São Carlos do Pinhal · SP",
+      "CEP 13560-270",
+    ]);
+    expect(storeAddressOneLine).toContain("CEP 13560-270");
   });
 });

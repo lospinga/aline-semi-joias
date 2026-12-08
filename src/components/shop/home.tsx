@@ -18,6 +18,7 @@ import wallet from "@/assets/carteiras.jpg.asset.json";
 import shop from "@/assets/loja.jpg.asset.json";
 import { InstagramGallery } from "./instagram-gallery";
 import { CollectionLookbook } from "./collections";
+import { VisitFilm } from "./visit-film";
 export function Home() {
   const ref = useRef<HTMLVideoElement>(null);
   const [paused, setPaused] = useState(true);
@@ -138,6 +139,7 @@ export function Home() {
           </Link>
         </div>
       </section>
+      <VisitFilm />
     </>
   );
 }
