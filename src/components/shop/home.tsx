@@ -11,9 +11,10 @@ import {
   Sparkles,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import video from "@/assets/loja.mp4.asset.json";
-import cover from "@/assets/capa.jpg.asset.json";
-import christmas from "@/assets/instagram/presente.webp.asset.json";
+import video from "@/assets/home-locucao.mp4.asset.json";
+import cover from "@/assets/home-capa.jpg.asset.json";
+import christmasFilm from "@/assets/natal-brilho.mp4.asset.json";
+import christmasCover from "@/assets/natal-capa.jpg.asset.json";
 import wallet from "@/assets/carteiras.jpg.asset.json";
 import shop from "@/assets/loja.jpg.asset.json";
 import { InstagramGallery } from "./instagram-gallery";
@@ -52,19 +53,7 @@ export function Home() {
           onPause={() => setPaused(true)}
           aria-label="Conheça a loja e as coleções Aline Reimer"
         />
-        <div className="immersive-shade" />
-        <div className="immersive-content">
-                    <h1>
-            Sua essência em cada <em>detalhe.</em>
-          </h1>
-          <div className="immersive-actions">
-            <Button size="lg" variant="cinemaOutline" asChild>
-              <Link to="/presentes">
-                <Gift /> Encontrar meu presente de Natal
-              </Link>
-            </Button>
-          </div>
-        </div>
+        <h1 className="sr-only">Aline Reimer Semijoias — sua essência em cada detalhe</h1>
         <div className="immersive-controls">
           <Button
             size="icon"
@@ -87,6 +76,13 @@ export function Home() {
           </Button>
         </div>
       </section>
+      <div className="gift-strip">
+        <Button size="lg" asChild>
+          <Link to="/presentes">
+            <Gift /> Encontrar meu presente de Natal
+          </Link>
+        </Button>
+      </div>
       <CollectionLookbook />
       <InstagramGallery />
       <div className="values-strip">
@@ -101,10 +97,16 @@ export function Home() {
         </span>
       </div>
       <section className="christmas-section">
-        <img
-          src={christmas.url}
-          alt="Presente embalado com laço Aline Reimer"
-          loading="lazy"
+        <video
+          className="christmas-film"
+          src={christmasFilm.url}
+          poster={christmasCover.url}
+          muted
+          playsInline
+          loop
+          autoPlay
+          preload="metadata"
+          aria-label="Vídeo de semijoias Aline Reimer"
         />
         <div className="christmas-copy">
           <span className="eyebrow">O ENCANTO DE PRESENTEAR</span>

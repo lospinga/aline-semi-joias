@@ -2484,3 +2484,30 @@ select:focus-visible {
   .visit-film-stage { aspect-ratio: auto; height: 100svh; box-shadow: none; }
   .visit-film-copy { padding: 24px 10px calc(34px + env(safe-area-inset-bottom)); }
 }
+
+/* Faixa do presente logo abaixo do vídeo de abertura */
+.gift-strip {
+  display: flex;
+  justify-content: center;
+  padding: 28px 20px;
+  background: var(--secondary);
+}
+.gift-strip a {
+  font-size: 11px;
+  letter-spacing: 1px;
+  height: 46px;
+  padding: 0 24px;
+}
+.christmas-section > .christmas-film {
+  width: 100%;
+  height: 520px;
+  object-fit: cover;
+  border-radius: 4px;
+  display: block;
+}
+@media (max-width: 640px) {
+  .christmas-section > .christmas-film {
+    height: auto;
+    aspect-ratio: 9 / 14;
+  }
+}

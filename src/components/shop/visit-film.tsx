@@ -1,8 +1,7 @@
 import { useEffect, useRef } from "react";
 import { ArrowUpRight, MapPin, Navigation } from "lucide-react";
-import film from "@/assets/endereco-filme-hd.mp4.asset.json";
-import mobileFilm from "@/assets/endereco-vertical.mp4.asset.json";
-import cover from "@/assets/endereco-capa-hd.jpg.asset.json";
+import film from "@/assets/endereco-drone.mp4.asset.json";
+import cover from "@/assets/drone-capa.jpg.asset.json";
 import { googleMapsUrl, storeAddressOneLine, wazeUrl } from "@/lib/store-location";
 
 export function VisitFilm() {
@@ -36,7 +35,6 @@ export function VisitFilm() {
           preload="none"
           aria-label="Vídeo da loja Aline Reimer Semijoias"
         >
-          <source media="(max-width: 640px)" src={mobileFilm.url} type="video/mp4" />
           <source src={film.url} type="video/mp4" />
         </video>
         <div className="visit-film-shade" aria-hidden="true" />
