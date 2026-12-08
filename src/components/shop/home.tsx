@@ -10,8 +10,8 @@ import {
   Sparkles,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import video from "@/assets/home-sem-logo.mp4.asset.json";
-import cover from "@/assets/home-sem-logo-capa.jpg.asset.json";
+import video from "@/assets/home-final.mp4.asset.json";
+import cover from "@/assets/home-final-capa.jpg.asset.json";
 import christmasFilm from "@/assets/natal-brilho.mp4.asset.json";
 import christmasCover from "@/assets/natal-capa.jpg.asset.json";
 import christmasFilm2 from "@/assets/natal-luxo.mp4.asset.json";
