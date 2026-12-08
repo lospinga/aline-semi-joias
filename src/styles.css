@@ -2479,3 +2479,8 @@ select:focus-visible {
     letter-spacing: 0.08em;
   }
 }
+@media (max-width: 640px) {
+  .visit-film { max-width: none; padding: 0 0 48px; }
+  .visit-film-stage { aspect-ratio: auto; height: 100svh; box-shadow: none; }
+  .visit-film-copy { padding: 24px 10px calc(34px + env(safe-area-inset-bottom)); }
+}

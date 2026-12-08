@@ -1,7 +1,7 @@
 import { useEffect, useRef } from "react";
 import { ArrowUpRight, MapPin, Navigation } from "lucide-react";
 import film from "@/assets/endereco-filme-hd.mp4.asset.json";
-import mobileFilm from "@/assets/endereco-filme-mobile.mp4.asset.json";
+import mobileFilm from "@/assets/endereco-vertical.mp4.asset.json";
 import cover from "@/assets/endereco-capa-hd.jpg.asset.json";
 import { googleMapsUrl, storeAddressOneLine, wazeUrl } from "@/lib/store-location";
 
