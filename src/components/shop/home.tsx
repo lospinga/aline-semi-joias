@@ -1,7 +1,6 @@
 import { Link } from "@tanstack/react-router";
 import { useEffect, useRef, useState } from "react";
 import {
-  ArrowUpRight,
   Pause,
   Play,
   Volume2,
@@ -11,12 +10,11 @@ import {
   Sparkles,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import video from "@/assets/home-locucao.mp4.asset.json";
-import cover from "@/assets/home-capa.jpg.asset.json";
+import video from "@/assets/home-sem-logo.mp4.asset.json";
+import cover from "@/assets/home-sem-logo-capa.jpg.asset.json";
 import christmasFilm from "@/assets/natal-brilho.mp4.asset.json";
 import christmasCover from "@/assets/natal-capa.jpg.asset.json";
-import wallet from "@/assets/carteiras.jpg.asset.json";
-import shop from "@/assets/loja.jpg.asset.json";
+import christmasFilm2 from "@/assets/natal-luxo.mp4.asset.json";
 import { InstagramGallery } from "./instagram-gallery";
 import { CollectionLookbook } from "./collections";
 import { VisitFilm } from "./visit-film";
@@ -96,18 +94,8 @@ export function Home() {
           <Heart /> A beleza está nos detalhes
         </span>
       </div>
-      <section className="christmas-section">
-        <video
-          className="christmas-film"
-          src={christmasFilm.url}
-          poster={christmasCover.url}
-          muted
-          playsInline
-          loop
-          autoPlay
-          preload="metadata"
-          aria-label="Vídeo de semijoias Aline Reimer"
-        />
+      <section className="christmas-section christmas-full">
+        <ChristmasFilm />
         <div className="christmas-copy">
           <span className="eyebrow">O ENCANTO DE PRESENTEAR</span>
           <h2>
@@ -123,25 +111,26 @@ export function Home() {
           </Button>
         </div>
       </section>
-      <section className="editorial-section">
-        <div className="editorial-item">
-          <img src={wallet.url} alt="Carteiras reais da loja, em diferentes cores" loading="lazy" />
-          <span className="eyebrow">PARA TODOS OS SEUS MOMENTOS</span>
-          <h2>Elegância que acompanha você.</h2>
-          <Link to="/carteiras" className="editorial-link">
-            Descobrir carteiras <ArrowUpRight size={17} />
-          </Link>
-        </div>
-        <div className="editorial-item">
-          <img src={shop.url} alt="Interior da loja Aline Reimer Semijoias" loading="lazy" />
-          <span className="eyebrow">SINTA-SE EM CASA</span>
-          <h2>Uma experiência que vai além do brilho.</h2>
-          <Link to="/nossa-loja" className="editorial-link">
-            Conhecer nossa loja <ArrowUpRight size={17} />
-          </Link>
-        </div>
-      </section>
       <VisitFilm />
     </>
+  );
+}
+
+const christmasFilms = [christmasFilm.url, christmasFilm2.url];
+function ChristmasFilm() {
+  const [index, setIndex] = useState(0);
+  return (
+    <video
+      className="christmas-film"
+      key={index}
+      src={christmasFilms[index]}
+      poster={index === 0 ? christmasCover.url : undefined}
+      muted
+      playsInline
+      autoPlay
+      preload="metadata"
+      onEnded={() => setIndex((i) => (i + 1) % christmasFilms.length)}
+      aria-label="Vídeos de semijoias Aline Reimer"
+    />
   );
 }

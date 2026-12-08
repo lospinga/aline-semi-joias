@@ -2511,3 +2511,43 @@ select:focus-visible {
     aspect-ratio: 9 / 14;
   }
 }
+
+/* Seção de Natal em tela cheia, vídeos alternando */
+.christmas-section.christmas-full {
+  position: relative;
+  display: block;
+  padding: 0;
+  height: 100svh;
+  min-height: 560px;
+  overflow: hidden;
+}
+.christmas-full > .christmas-film {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 0;
+}
+.christmas-full::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(transparent 35%, rgba(30, 12, 18, 0.72));
+  pointer-events: none;
+}
+.christmas-full .christmas-copy {
+  position: absolute;
+  z-index: 1;
+  left: 7%;
+  right: 7%;
+  bottom: 56px;
+  color: #fff;
+}
+.christmas-full .christmas-copy h2,
+.christmas-full .christmas-copy p,
+.christmas-full .eyebrow { color: #fff; }
+@media (max-width: 640px) {
+  .christmas-full > .christmas-film { height: 100%; aspect-ratio: auto; }
+  .christmas-full .christmas-copy h2 { font-size: 40px; }
+}
